@@ -1,8 +1,8 @@
-== Reactions Language ==
+= Reactions Language =
 
 The ''reactions language'' was formerly called ''response language''. Some of the documentation still following this naming scheme.
 
-=== Separation of responses and repair routines ===
+== Separation of responses and repair routines ==
 * The original response language allowed the definition of responses and repair routines with the following characteristics:
 ** Repair routines define reusable routines for restoring a specific consistency/semantic overlap after a certain kind of modification of its elements
 ** Responses define in reaction to which events (changes) a repair routine is called (i.e. when a semantic overlap may get inconsistent due to a change)
@@ -24,3 +24,26 @@ The ''reactions language'' was formerly called ''response language''. Some of th
 ** Verboseness
 *** It requires more effort to explicitly define the routine with its inputs and delegate to it from the response (if the repair routine is not reused)
 *** More first-level elements blow up responses documents because several routines were hidden in responses before
+
+== Concrete Syntax Change Log ==
+
+=== renamed keywords ===
+* response renamed to reaction
+* effect renamed to action
+* add "for" after "value replaced"
+* add "in" after "inserted" or "removed"
+* renamed "root created" to "root inserted" and "root deleted" to "root removed"
+* renamed "initialized as" to "and initialize" (to avoid usage of Xbase's typecast keyword "as")
+
+=== minor changes ===
+* create action: name of created element first then equals sign (to avoid usage of Xbase's typecast keyword "as")
+* for retrieve statement (required or optional): start with val and name of retrieved element, then equals sign, then retrieve
+* reaction name optional
+* new header: reactions ReactionsName in reaction to changes in SourceMM execute actions in TargetMM
+
+=== major changes ===
+* new change type "element" , qualified meta class name , ("created"|"deleted") and optionally allow to specify "created and" or "deleted and" for list entry and for root changes
+** temporary solution: write explicit "create and insert" respectively "delete and remove" and keep to the current way in which the monitor only produces these cases
+** later: add new possibility to have insert without create and remove without delete later
+* optional last statement in a routine: return, variable declaration and assignment possible when routine is called, we have to generate not only correct return type for the method but also final variable declarations and assignments when they are called
+* have a new "execute action block" and only allow calls in "call action block"

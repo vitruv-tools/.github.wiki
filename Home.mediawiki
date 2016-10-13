@@ -1,0 +1,5 @@
+Welcome to the Vitruv wiki!
+
+Vitruv is developed by members of the chair for software design and quality (SDQ) at Karlsruhe Institute of Technology (KIT).
+
+See [[http://vitruv.tools]]

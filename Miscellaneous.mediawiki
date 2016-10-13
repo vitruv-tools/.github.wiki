@@ -1,5 +1,24 @@
 This page contains miscellaneous information.
 
+= Measurements =
+
+== Performance Measurements for the Code Monitor ==
+To execute the performance measurements for the code monitor using the Apache Hadoop project the following steps are necessary:
+#prepare the development environment as mentioned above
+#go to Run Configurations and create a new "Eclipse Application" and configure it as follows
+## In the main tab: choose a workspace location for the nested Eclipse Application. 
+##Important: remove the check mark from "Clear" in order to not clear the workspace of the nested Eclipse Application on every restart
+#start the nested Eclipse Application
+#follow the steps from the [https://wiki.apache.org/hadoop/EclipseEnvironment Hadoop Wiki] in order to download Apache Hadooop and include it into the nested Eclipse Application
+## Important: use the version <ref name="hadoop" /> of Hadoop
+## after Hadoop is included make sure that the project "hadoop-hdfs" is in the workspace
+# after Hadoop is included in the nested Eclipse Application close the nested Eclipse Application
+# start the nested Eclipse Application again. Make sure that the ''tools.vitruv.domains.java.tests.monitorededitor'' plugin is activated (should be the case by default). The measurement should start 45 seconds after eclipse has been started.
+# during the measurement the times are printed on the console
+# after the execution the results of the measurement can be found in files located in the project folder
+#Note: To adapt the runs which should be executed change the RUNS constant in the class ''tools.vitruv.domains.java.tests.monitorededitor.EditorManipulator''.
+
+
 = Tools =
 
 == Namespace migration script ==

@@ -5,9 +5,10 @@
 # Install required Eclipse Plug-ins:
 #* Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
 #* Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
-# ''Optional:'' If you want to use the PCM-Java case study:
-#* Install JaMoPP 1.4.1 from the [http://update.jamopp.org/trunk/ nightly update site called "update_trunk"] (do ''not'' use the Eclipse Marketplace as this will give you JaMoPP 1.4)
-#* Install the "Palladio Bench Core Features" from the [https://sdqweb.ipd.kit.edu/wiki/PCM_nightly#PCM_Nightly nightly update site]
+# Install optional Eclipse Plug-ins:
+#* Depending on which metamodels you want to define or use consistency specifications for, you have to install further Plug-ins.
+#* Java Metamodel: JaMoPP 1.4.1 from the [http://update.jamopp.org/trunk/ nightly update site] (do '''not''' use the Eclipse Marketplace as this will give you JaMoPP 1.4)
+#* Palladio Component Model (PCM): Install the "Palladio Bench Core Features" from the [https://sdqweb.ipd.kit.edu/wiki/PCM_nightly#PCM_Nightly nightly update site]
 
 
 === Prepare Workspace ===
@@ -25,7 +26,7 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 ## [https://github.com/vitruv-tools/Vitruv/blob/master/tools.vitruv.basic.psf Basic Team Project Set] 
 ##* Framework and DSLs for developing new applications (consistency specifications between two metamodels)
 ##* [https://raw.githubusercontent.com/vitruv-tools/Vitruv/master/tools.vitruv.basic.psf Raw File]
-## [https://github.com/vitruv-tools/Vitruv/blob/master/tools.vitruv.pcmjava_base.psf Basic PCM-Java Team Project Set]
+## [https://github.com/vitruv-tools/Vitruv/blob/master/tools.vitruv.pcmjava_basic.psf Basic PCM-Java Team Project Set]
 ##* Framework and DSLs for developing new applications (consistency specifications between two metamodels)
 ##* Basic consistency specifications and tests for the metamodels PCM and Java
 ##* [https://raw.githubusercontent.com/vitruv-tools/Vitruv/master/tools.vitruv.pcmjava_basic.psf Raw File]

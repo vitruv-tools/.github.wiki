@@ -6,10 +6,12 @@
 #* Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
 #* Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
 # Install optional Eclipse Plug-ins:
-#* Depending on which metamodels you want to define or use consistency specifications for, you have to install further Plug-ins.
-#* Java Metamodel: JaMoPP 1.4.1 from the [http://update.jamopp.org/trunk/ nightly update site] (do '''not''' use the Eclipse Marketplace as this will give you JaMoPP 1.4)
-#* Palladio Component Model (PCM): Install the "Palladio Bench Core Features" from the [https://sdqweb.ipd.kit.edu/wiki/PCM_nightly#PCM_Nightly nightly update site]
-
+#* Depending on which metamodels you want to define or use consistency specifications for, you have to install further Plug-ins:
+#* Java Metamodel
+#** EMFText 1.4.1 from the Eclipse Marketplace
+#** JaMoPP 1.4.1 from the [http://update.jamopp.org/trunk/ nightly update site] (do '''not''' use the Eclipse Marketplace as this will give you JaMoPP 1.4)
+#* Palladio Component Model (PCM)
+#** "Palladio Bench Core Features" from the [https://sdqweb.ipd.kit.edu/wiki/PCM_nightly#PCM_Nightly nightly update site]
 
 === Prepare Workspace ===
 Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework you have two possibilities:

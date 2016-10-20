@@ -1,12 +1,11 @@
-== Installation ==
+== Setup ==
 
 === Prepare development environment ===
 # Download and run a '''Neon''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/neonr ''Eclipse Modeling Tools'']
-# Install required Eclipse Plug-ins:
+# Install required Eclipse Plug-ins
 #* Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
 #* Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
-# Install optional Eclipse Plug-ins:
-#* Depending on which metamodels you want to define or use consistency specifications for, you have to install further Plug-ins:
+# Install optional Eclipse Plug-ins, depending on which metamodels you want to define or use consistency specifications for
 #* Java Metamodel
 #** EMFText 1.4.1 from the Eclipse Marketplace
 #** JaMoPP 1.4.1 from the [http://update.jamopp.org/trunk/ nightly update site] (see [[Setup#Installing_from_nightly_update_sites|Installing from update sites]]), do '''not''' use the Eclipse Marketplace as this will give you JaMoPP 1.4
@@ -34,13 +33,31 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 ##* [https://raw.githubusercontent.com/vitruv-tools/Vitruv/master/tools.vitruv.pcmjava_basic.psf Raw File]
 ## [https://github.com/vitruv-tools/Vitruv/blob/master/tools.vitruv.all_projects.psf Complete Team Project Set]
 ##* Framework and DSLs for developing new applications (consistency specifications between two metamodels)
-##* All available extensions and yet developed consistency specifications (requires some further dependencies)
+##* All available extensions and yet developed consistency specifications
+##* Requires some further dependencies, which are not mentioned here
 ##* [https://raw.githubusercontent.com/vitruv-tools/Vitruv/master/tools.vitruv.all_projects.psf Raw File]
 
 '''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
 * Open the preferences window: ''Window -> Preferences''
 * Open the page ''General -> Workspace'' and select enconding in the box ''Text file encoding''
 
+=== Selecting required plug-ins ===
+
+Vitruv consists of several plug-ins, separated into different categories. We provide some predefined team project sets for different purposes to ease the selection of required plug-ins.
+
+There are three categories of user that require different plug-ins to be imported to their workspace:
+* Vitruvius Framework Developers
+** Developers of the framework should checkout and import the complete set of plug-ins (''Complete Team Project Set'')
+** Changes in the framework may affect an plug-ins that is built on the framework
+** Plug-in projects that are not affected, not needed and/or for which dependencies are missing can be closed in the workspace
+* Vitruvius Application Developers
+** An application developer defines consistency specifications between metamodels
+** Required plug-ins are the framework, the DSLs, the domains projects for the metamodels to define consistency for and the application projects for the metamodel pair to keep consistent
+** For the PCM-Java application we provide the ''Basic PCM-Java Team Project Set'', which can also be used as an inspiration for new applications
+** If you want to build a new application, the ''Basic Team Project Set'' gives you the framework and the DSLs. If you write consistency specifications for metamodels that were already used in other applications, you can reuse the domain projects for this metamodel by importing them explicitly afterwards.
+* Vitruvius Application Users
+** An application user uses already defined applications to build a virtual metamodel that uses the consistency specifications to keep models consistent
+** Required plug-ins are the framework, the domain projects and the applications projects for the involved metamodels (DSLs are not required).
 
 === Miscellaneous ===
 

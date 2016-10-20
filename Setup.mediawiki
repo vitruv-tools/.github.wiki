@@ -14,12 +14,12 @@
 Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework you have two possibilities:
 # Manual checkout
 #* Clone the Git repository from the [https://github.com/vitruv-tools/Vitruv/ Vitruvius GitHub Repository]
-#* Right click in the Eclipse ''Package Explorer'' view: ''Import - Git - Projects from Git''
+#* Right click in the Eclipse ''Package Explorer'' view: ''Import -> Git -> Projects from Git''
 #* In the wizard, select your repository clone and disable ''Search for nested projects'' on the projects selection page
 #* Note that you need at least all projects named ''tools.vitruv.framework.*'' to build a minimal working copy of Vitruvius
 # ''Team project sets''
 #* We provide several team projects sets, which contain ''working sets'' for a better overview and which you directly import to your Eclipse
-#* To import a ''Team Project Set'', right click in the Eclipse ''Package Explorer'' view: ''Import - Team - Team Project Set''. Then you have two possibilities:
+#* To import a ''Team Project Set'', right click in the Eclipse ''Package Explorer'' view: ''Import -> Team -> Team Project Set''. Then you have two possibilities:
 #** 'URL': Use the URL of the ''Team Project Set'' within the GitHub repository to checkout the project set.
 #** 'File': Download the ''Team Project Set'' file and import it from you local drive. Since access to GitHub URLs does potentially not work, you may have to use this version, which is why we provide a link to the raw file as well.
 ## [https://github.com/vitruv-tools/Vitruv/blob/master/tools.vitruv.basic.psf Basic Team Project Set] 
@@ -35,3 +35,5 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 ##* [https://raw.githubusercontent.com/vitruv-tools/Vitruv/master/tools.vitruv.all_projects.psf Raw File]
 
 '''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
+* Open the preferences window: ''Window -> Preferences'')
+* Open the page ''General -> Workspace'' and select enconding in the box ''Text file encoding''

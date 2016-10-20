@@ -35,5 +35,5 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 ##* [https://raw.githubusercontent.com/vitruv-tools/Vitruv/master/tools.vitruv.all_projects.psf Raw File]
 
 '''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
-* Open the preferences window: ''Window -> Preferences'')
+* Open the preferences window: ''Window -> Preferences''
 * Open the page ''General -> Workspace'' and select enconding in the box ''Text file encoding''

@@ -2,7 +2,63 @@
 
 The reactions language is a domain-specific language (DSL) for defining consistency relations between two metamodels. Consistency relations are specified unidirectionally and change-driven by defining how changes in an instance of one metamodel have to be transformed into changes of instances of another metamodel to restore consistency. For example, the modification of a name of a UML class is transformed into the change of a Java class that corresponds to the UML class.
 
+== Reactions and Routines ==
+
+The reactions language consists of two main constructs, ''reactions'' and ''routines''. A reaction specifies, in reaction to which kind of change some consistency repair logic, defined in a routine, has to be executed. A routine specifies which information has to be extracted from the models and how consistency is repaired. For instance, a reaction may specify that in reaction to the modification of a UML class name a routine shall be executed that retrieves the corresponding Java class and updates its name.
+
+Reactions and routines explicitly separated to allow the reuse of repair logic. A routine can be called by reactions or by other routines. Thus, separating the repair logic (routine) from the decision when to execute it (reaction) increases the reusability.
+
+=== Reactions ===
+
+A reaction specifies when some consistency restoration logic shall be executed. It defines the so called trigger, for example, the replacement of an attribute value or the insertion of a reference, and specifies which routine has to be called for restoring consistency.
+
+Several reactions can be specified for the same change without excluding each other. If two reactions are defines for the same change, both will be executed. Currently, the order in which they are executed is undefined and cannot be influenced. Therefore, only a single reactions should be specified for one change delegating to different routines in the correct order to avoid unexpected behavior due to the execution order.
+
+=== Routines ===
+
+A routine specifies how some kind of consistency relation between instances of two metamodels can be restored after a change. It consists of a ''matcher'' and an ''action''.
+
+The matcher specifies preconditions on the state of the models to execute the action. For instance, if a UML class is created and a corresponding Java class shall be created, the Java package corresponding to the UML package of the UML class has to be retrieved to place the created Java class in. If it does not exist, the action cannot be executed. Most of the matcher statements are based on retrieving elements from the models which can be also used in the action afterwards. For example, the Java package corresponding to the UML package can be accessed for placing the Java class in within the action.
+
+The action specifies which changes have to be performed in another model to restore consistency. Several operations are available, especially creating, updating and deleting elements, adding and removing correspondences and calling other routines. The actions should be executed completely or not at all to avoid resulting in inconsistent intermediate states. To achieve this, all preconditions for executing the action should be specified in the matcher.
+
+
+== Correspondences ==
+
+Consistency between two models is based on relations between elements of these models. For example, a UML class diagram and Java code can be considered consistent if they contain the same classes, having the same names, attributes, operations, associations and so on. Consequently, a class in the UML diagram has a corresponding class in Java code. Therefore, a correspondence model is used, which contains links between model elements that describe the same concept. A single correspondence consists of two model elements that describe the same concept, for example, a UML class and a Java class.
+
+The correspondence model can be queried and modified by reactions. The matcher of a routine provides constructs for retrieving elements from the correspondence model, for example, the Java class corresponding to a UML class. In the action, correspondences can be added or removed between two objects,
+
+
 == Syntax ==
+
+The syntax of the reactions language is aligned with mainstream programming languages using curly braces for blocks and common syntax for variable declarations. Keywords in the reactinos language do not necessarily consist of a single word but are often sequences of words to increase the readability.
+
+An example showing the creation of a Java class in reaction to the creation of a UML class is shown in the following. Fictive UML and Java metaclasses are used and accessed via ''uml.*'' and ''java.*''
+
+```
+reaction CreatedUmlClass {
+	after root created and inserted uml.Class
+	call {
+		val umlClass = change.newValue
+		createJavaClass(umlClass);
+	}
+}
+
+routine createJavaClass(uml.Class umlClass) {
+	match {
+		val javaPackage = retrieve java.Package corresponding to umlClass.package
+	}
+	action {
+		val javaClass = create java.Class corresponding to umlClass and initialize {
+			javaClass.name = umlClass.name
+		}
+		update javaPackage {
+			javaPackage.classes += javaClass
+		}
+	}
+}
+```
 
 === Keywords ===
 

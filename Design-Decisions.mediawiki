@@ -1,4 +1,4 @@
-= Reactions Language =
+= The Reactions Language =
 
 The ''reactions language'' was formerly called ''response language''. Some of the documentation still following this naming scheme.
 
@@ -27,7 +27,9 @@ The ''reactions language'' was formerly called ''response language''. Some of th
 
 == Concrete Syntax Change Log ==
 
-=== renamed keywords ===
+To increase the understandability of reactions and their conformance with mainstream programming languages, we performed a major refactoring of the syntax in 10/2016 as described in the following.
+
+=== Renamed Keywords ===
 * response renamed to reaction
 * effect renamed to action
 * add "for" after "value replaced"
@@ -35,13 +37,13 @@ The ''reactions language'' was formerly called ''response language''. Some of th
 * renamed "root created" to "root inserted" and "root deleted" to "root removed"
 * renamed "initialized as" to "and initialize" (to avoid usage of Xbase's typecast keyword "as")
 
-=== minor changes ===
+=== Minor Changes ===
 * create action: name of created element first then equals sign (to avoid usage of Xbase's typecast keyword "as")
 * for retrieve statement (required or optional): start with val and name of retrieved element, then equals sign, then retrieve
 * reaction name optional
 * new header: reactions ReactionsName in reaction to changes in SourceMM execute actions in TargetMM
 
-=== major changes ===
+=== Major Changes ===
 * new change type "element" , qualified meta class name , ("created"|"deleted") and optionally allow to specify "created and" or "deleted and" for list entry and for root changes
 ** temporary solution: write explicit "create and insert" respectively "delete and remove" and keep to the current way in which the monitor only produces these cases
 ** later: add new possibility to have insert without create and remove without delete later

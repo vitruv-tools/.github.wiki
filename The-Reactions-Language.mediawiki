@@ -80,6 +80,6 @@ The reactions language uses keywords defined in the Xtend language and additiona
 
 === Writing code ===
 
-The reactions language uses several Xtend code blocks for defining the logic of a consistency specification. In these code blocks, ordinary Xtend code can be written. Nevertheless, the usable identifiers are restricted because keywords of the reactions language cannot be used as identifiers anymore. A list of keywords can be found [[The-Reactions-Language#Writing_code | here]] and especially comprises words like ''optional'', ''action'' ''create'' and ''delete''.
+The reactions language uses several Xtend code blocks for defining the logic of a consistency specification. In these code blocks, ordinary Xtend code can be written. Nevertheless, the usable identifiers are restricted because keywords of the reactions language cannot be used as identifiers anymore. A list of keywords can be found [[The-Reactions-Language#Keywords | here]] and especially comprises words like ''optional'', ''action'' ''create'' and ''delete''.
 
 '''Important:''' Keywords can be escaped using the ^ character, e.g. "EcoreUtil.^create(...)". 

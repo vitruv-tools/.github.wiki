@@ -1,0 +1,29 @@
+= The Reactions Language =
+
+The reactions language is a domain-specific language (DSL) for defining consistency relations between two metamodels. Consistency relations are specified unidirectionally and change-driven by defining how changes in an instance of one metamodel have to be transformed into changes of instances of another metamodel to restore consistency. For example, the modification of a name of a UML class is transformed into the change of a Java class that corresponds to the UML class.
+
+== Syntax ==
+
+=== Keywords ===
+
+The reactions language uses keywords defined in the Xtend language and additionally the following:
+* reaction
+* routine
+* and
+* create
+* delete
+* update
+* after
+* with
+* plain
+* retrieve
+* optional
+* action
+* execute
+* call
+
+=== Writing code ===
+
+The reactions language uses several Xtend code blocks for defining the logic of a consistency specification. In these code blocks, ordinary Xtend code can be written. Nevertheless, the usable identifiers are restricted because keywords of the reactions language cannot be used as identifiers anymore. A list of keywords can be found [[The_Reactions_Language#Writing_code | here]] and especially comprises words like ''optional'', ''action'' ''create'' and ''delete''.
+
+'''Important:''' Keywords can be escaped using the ^ character, e.g. "EcoreUtil.^create(...)". 

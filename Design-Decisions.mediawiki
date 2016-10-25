@@ -44,8 +44,10 @@ To increase the understandability of reactions and their conformance with mainst
 * new header: reactions ReactionsName in reaction to changes in SourceMM execute actions in TargetMM
 
 === Major Changes ===
-* new change type "element" , qualified meta class name , ("created"|"deleted") and optionally allow to specify "created and" or "deleted and" for list entry and for root changes
+* new change type "element", qualified meta class name , ("created"|"deleted") and optionally allow to specify "created and" or "deleted and" for list entry and for root changes
 ** temporary solution: write explicit "create and insert" respectively "delete and remove" and keep to the current way in which the monitor only produces these cases
 ** later: add new possibility to have insert without create and remove without delete later
 * optional last statement in a routine: return, variable declaration and assignment possible when routine is called, we have to generate not only correct return type for the method but also final variable declarations and assignments when they are called
 * have a new "execute action block" and only allow calls in "call action block"
+* address metaclasses via ''Metamodel::Metaclass'' instead of ''Metamodel.Metaclass''
+* make simple name addressing of metaclasses default, replace keyword ''using simple names'' with ''using qualified names'' enabling addressing of metaclasses via qualified names, which may be neccessary due to naming conflicts.

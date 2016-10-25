@@ -1,9 +1,14 @@
-= Home =
+== General ==
 [[Home]]
+
 [[Getting Started]]
 
-= Consistency Specification =
+[[Project Structure]]
+
+== Consistency Specification ==
 [[The Reactions Language]]
 
-= Miscellaneous =
+== Miscellaneous ==
+[[Design Decisions]]
+
 [[Miscellaneous]]

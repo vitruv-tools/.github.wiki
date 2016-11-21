@@ -1,13 +1,16 @@
 == Setup ==
 
 === Prepare development environment ===
+
 # Download and run a '''Neon''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/neonr ''Eclipse Modeling Tools'']
 # Install required Eclipse Plug-ins
 #* Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
 #* Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
-# Install optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains]].
+# Install optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
+
 
 === Prepare workspace ===
+
 Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework you have two possibilities:
 # Manual checkout
 #* Clone the Git repository from the [https://github.com/vitruv-tools/Vitruv/ Vitruvius GitHub Repository]
@@ -15,7 +18,7 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 #* In the wizard, select your repository clone and disable ''Search for nested projects'' on the projects selection page
 #* Note that you need at least all projects named ''tools.vitruv.framework.*'' to build a minimal working copy of Vitruvius
 # ''Team project sets''
-#* We provide several team projects sets, which contain ''working sets'' for a better overview and which you directly import to your Eclipse
+#* We provide several team projects sets, which contain ''working sets'' for a better overview and which you directly import to your Eclipse. To choose the correct team project set, read [[Getting-Started#Selecting-required-plug-ins|selecting required plug-ins]]. In general, you should use the basic team project set and import the [[domains and applications]] that you actually need.
 #* To import a ''Team Project Set'', right click in the Eclipse ''Package Explorer'' view: ''Import -> Team -> Team Project Set''. Then you have two possibilities:
 #** 'URL': Use the URL of the ''Team Project Set'' within the GitHub repository to checkout the project set.
 #** 'File': Download the ''Team Project Set'' file and import it from you local drive. Since access to GitHub URLs does potentially not work, you may have to use this version, which is why we provide a link to the raw file as well.
@@ -35,6 +38,7 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 '''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
 * Open the preferences window: ''Window -> Preferences''
 * Open the page ''General -> Workspace'' and select enconding in the box ''Text file encoding''
+
 
 === Selecting required plug-ins ===
 

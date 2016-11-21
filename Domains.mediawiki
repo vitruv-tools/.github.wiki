@@ -1,0 +1,12 @@
+== About Domains ==
+
+== Supported Domains ==
+
+=== Java ===
+Dependencies:
+* EMFText 1.4.1 from the Eclipse Marketplace
+* JaMoPP 1.4.1 from the [http://update.jamopp.org/trunk/ nightly update site] (see [[Getting-Started#Installing_from_nightly_update_sites|Installing from update sites]]), do '''not''' use the Eclipse Marketplace as this will give you JaMoPP 1.4
+
+===  Palladio Component Model (PCM) ===
+Dependencies:
+* "Palladio Bench Core Features" from the [https://sdqweb.ipd.kit.edu/wiki/PCM_nightly#PCM_Nightly nightly update site] (see [[Getting-Started#Installing_from_nightly_update_sites|Installing from update sites]])

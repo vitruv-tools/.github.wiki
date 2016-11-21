@@ -5,7 +5,7 @@
 
 [[Project Structure]]
 
-[[Domains]]
+[[Domains and Applications]]
 
 === Consistency Specification ===
 [[The Reactions Language]]

@@ -28,6 +28,7 @@ A domain defines the necessary concepts for one metamodel. It defines the metamo
 An application is defined for a pair of domains. It essentially consists of the consistency-restoring transformations that keep model instances of these two domains consistent. It can also define further features for the domains, e.g. the integration of existing models.
 ** Applications can be defined using the provided [[Project-Structure#DSLs|DSLs]].
 ** Applications depend on exactly two domains.
+** Applications are built on top of the framework. Therefore, they are developed in separate projects. You can find them on the vitruv-tools landing page: [https://github.com/vitruv-tools].
 
 == Views ==
 A view is defined for a single or a set of domains. It specifies a specifiy view on the models, e.g. a UML class diagram view on Java code.

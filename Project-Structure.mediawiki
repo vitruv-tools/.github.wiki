@@ -5,8 +5,7 @@ The Vitruv project consists of several modules that build on each other. All mod
 The essential building block is the [[Project-Structure#Framework|framework]] on which all other modules depend and which defines how a virtual model is created and how the automated consistency mechanisms work. [[Project-Structure#Extensions|Extensions]] extend the framework by further functionality that is required by certain domains or applications. [[Project-Structure#DSLs|DSLs]] provide specific languages for defining consistency specifications between two metamodels (domains). A [[Project-Structure#Domain|domain]] represents essential information for a specific metamodel and an [[Project-Structure#Applications|application]] contains the consistency specification between two metamodel. [[Project-Structure#Views|Views]] define the views by which models can be modified. An orthogonal module is the [[Project-Structure#Build|Build]], which defines the structure of the project for the build and continuous integration environment.
 
 The relations of the different module are displayed in the graphics below.
-
-<img src="https://github.com/vitruv-tools/Vitruv/blob/master/vitruv_architecture.png" title="Vitruv Architecture">
+[[images/vitruv_architecture.png]]
 
 == Framework ==
 The framework consists of the central elements for defining a virtual single underlying model (VSUM) and provides extension points for the different [[Project-Structure#Domains|domains]] and [[Project-Structure#Applications|applications]] to be used with the framework.

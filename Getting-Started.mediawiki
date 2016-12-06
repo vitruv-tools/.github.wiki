@@ -14,6 +14,7 @@
 Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework you have two possibilities:
 # Manual checkout
 #* Clone the Git repository from the [https://github.com/vitruv-tools/Vitruv/ Vitruvius GitHub Repository]
+#* Initialize the submodule for commons projects: run "git submodule init" and "git submodule update" in the repository directory
 #* Right click in the Eclipse ''Package Explorer'' view: ''Import -> Git -> Projects from Git''
 #* In the wizard, select your repository clone and disable ''Search for nested projects'' on the projects selection page
 #* Note that you need at least all projects named ''tools.vitruv.framework.*'' to build a minimal working copy of Vitruvius

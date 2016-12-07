@@ -1,0 +1,46 @@
+= Testing =
+
+On this page, we will collect information about how to test the Vitruv framework and applications for it.
+
+== Maven Tycho ==
+
+The tycho-surefire-plugin for Maven executes JUnit Plug-in tests in the tests folder if they are appropriately named (e.g. ending with "Test"). If you have ordinary JUnit tests that cannot be executed as Plug-in tests, you have to add some specification to the pom.xml of the specific project to make Maven use the maven-surefire-plugin instead of the tycho-surefire-plugin:
+
+```
+<build>
+  <testSourceDirectory>target/classes</testSourceDirectory>
+  <plugins>
+    <plugin>
+      <groupId>org.eclipse.tycho</groupId>
+      <artifactId>tycho-surefire-plugin</artifactId>
+      <version>${tycho.version}</version>
+      <configuration>
+        <failIfNoTests>false</failIfNoTests>
+        <excludes>
+          <exclude>**/.java</exclude>
+        </excludes>
+      </configuration>
+    </plugin>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-surefire-plugin</artifactId>
+      <version>${surefire.version}</version>
+      <executions>
+        <execution>
+          <id>test</id>
+          <phase>test</phase>
+          <configuration>
+            <includes>
+              <include>**/*Tests.java</include>
+            </includes>
+            <testClassesDirectory>${project.build.directory}/classes/</testClassesDirectory>
+          </configuration>
+          <goals>
+            <goal>test</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins>
+</build>
+```

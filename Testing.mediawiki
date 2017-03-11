@@ -2,7 +2,20 @@
 
 On this page, we will collect information about how to test the Vitruv framework and applications for it.
 
-== Maven Tycho ==
+= Applications =
+
+For testing applications, the ''VitruviusChangePropagationTest'' base class is provided. It requires the specification of three methods:
+# ''createMetamodels'': Returns the metamodels that are relevant the application test
+# ''createChangePropagationSpecifications'': Returns the ''ChangePropagationSpecification'' developed for the applications, e.g., using the Reactions language
+# ''initializeTestModel'': Initializes the test source model and is automatically called during the initialization of each test case. It can be used to initialize a common test model for all tests so that is must not be implemented for each test case. 
+
+== Debug Output ==
+
+For debug outputs, we use the Apache Log4j logger. Within a Reactions specifications, a logger can be addressed as ''logger'' in each code block.
+
+The granularity of the debug output can be specified for a logger by calling the ''setLevel(Level)'' method on it. When using a ''VitruviusChangePropagationTest'', the logger is automatically managed. The debug level can be specified by defining the VM argument ''outputLevel''. For example, specifying the parameter ''-DoutputLevel=DEBUG'' as a VM argument, the logger will output any logging information that is on debug level or above (warning, error etc.).
+
+= Maven Tycho =
 
 The tycho-surefire-plugin for Maven executes JUnit Plug-in tests in the tests folder if they are appropriately named (e.g. ending with "Test"). If you have ordinary JUnit tests that cannot be executed as Plug-in tests, you have to add some specification to the pom.xml of the specific project to make Maven use the maven-surefire-plugin instead of the tycho-surefire-plugin:
 

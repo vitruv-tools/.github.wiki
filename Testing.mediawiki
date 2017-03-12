@@ -13,7 +13,7 @@ For testing applications, the ''VitruviusChangePropagationTest'' base class is p
 
 For debug outputs, we use the Apache Log4j logger. Within a Reactions specifications, a logger can be addressed as ''logger'' in each code block.
 
-The granularity of the debug output can be specified for a logger by calling the ''setLevel(Level)'' method on it. When using a ''VitruviusChangePropagationTest'', the logger is automatically managed. The debug level can be specified by defining the VM argument ''outputLevel''. For example, specifying the parameter ''-DoutputLevel=DEBUG'' as a VM argument, the logger will output any logging information that is on debug level or above (warning, error etc.).
+The granularity of the debug output can be specified for a logger by calling the ''setLevel(Level)'' method on it. When using a ''VitruviusChangePropagationTest'', the logger is automatically managed. The debug level can be specified by defining the VM argument ''logOutputLevel''. For example, specifying the parameter ''-DoutputLevel=DEBUG'' as a VM argument, the logger will output any logging information that is on debug level or above (warning, error etc.).
 
 == Maven Tycho ==
 

@@ -9,7 +9,9 @@
 
 [[Testing]]
 
-=== Consistency Specification ===
+=== Consistency Preservation ===
+[[Change Descriptions Metamodel]]
+
 [[The Reactions Language]]
 
 === Miscellaneous ===

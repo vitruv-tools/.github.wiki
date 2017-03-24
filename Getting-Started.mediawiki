@@ -1,16 +1,24 @@
 == Setup ==
 
-=== Prepare development environment ===
+Basically, you need to perform two steps to use or develop for Vitruv:
+# Download and run a '''Neon''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/neonr ''Eclipse Modeling Tools''] 
+# Install or import the required Vitruv plug-ins. You have to options for that:
+## Install them from our (nightly) update site, see [[Getting Started#Install From Update Site|Install from Update Site]]
+## Get the sources from GitHub and import the projects into your workspace, see [[Getting Started#Download from GitHub|Download from GitHub]]
 
-# Download and run a '''Neon''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/neonr ''Eclipse Modeling Tools'']
-# Install required Eclipse Plug-ins
-#* Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
-#* Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
-#* Xcore 1.4.0
-# Install optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
+=== Install from Update Site ===
 
+* Open your Eclipse and go to ''Help -> Install new software'' and search for our update site: [https://vitruv-tools.github.io/updatesite/nightly]
+* Select the features you need, e.g., only the framework, the consistency-specification DSLs or even certain domains or applications that have been developed for Vitruv
+* For further information on the features you may need, see [[Getting Started#Selecting Required Plug-ins|Selecting Required Plug-ins]]
 
-=== Prepare workspace ===
+=== Download from GitHub ===
+
+Before downloading and using our sources from GitHub, you have to install some required Eclipse Plug-ins manually:
+* Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
+* Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
+* Xcore 1.4.0
+* Optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
 
 Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework you have two possibilities:
 # Manual checkout
@@ -32,7 +40,7 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 * Open the page ''General -> Workspace'' and select enconding in the box ''Text file encoding''
 
 
-=== Selecting required plug-ins ===
+=== Selecting Required Plug-ins ===
 
 Vitruv consists of several plug-ins, separated into different categories. We provide some predefined team project sets for different purposes to ease the selection of required plug-ins.
 
@@ -51,7 +59,7 @@ There are three categories of user that require different plug-ins to be importe
 
 === Miscellaneous ===
 
-==== Installing from (nightly) update sites ====
+==== Installing from (Nightly) Update Sites ====
 * Open ''Help -> Install new software''
 * Input the update site (URL) in the search field
 * Select the required features from the list

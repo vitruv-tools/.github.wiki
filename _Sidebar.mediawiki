@@ -3,18 +3,24 @@
 
 [[Getting Started]]
 
+=== Components ===
+
 [[Project Structure]]
 
 [[Domains and Applications]]
 
 [[Views]]
 
-[[Testing]]
-
 === Consistency Preservation ===
 [[Change Descriptions Metamodel]]
 
 [[The Reactions Language]]
+
+=== Test & Build ===
+
+[[Testing]]
+
+[[Continuous Integration]]
 
 === Miscellaneous ===
 [[Design Decisions]]

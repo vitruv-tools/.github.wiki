@@ -1,0 +1,15 @@
+Our continuous integration is based on Maven Tycho and Travis-CI.
+
+Maven is used to build the projects, perform tests, package plugins to features and create and update site for them. Travis-CI provides the build server, which automatically executes the Maven build after pushing changes to the GitHub repository and deploys the new artifacts to our nightly update site.
+
+== Maven Tycho ==
+
+Maven Tycho performs four steps:
+# Build plugins in the ''bundles'' folder
+# Build and run tests in the ''tests'' folder
+# Package plugins to features in the ''features'' folder
+# Create an update site in the ''releng'' folder
+
+== Travis CI ==
+
+''to be continued''

@@ -5,7 +5,7 @@ The Projective UML Editor for Java (ProjUmlEd4J) is a Sirius-based editor that d
 === Setup Development/Usage Environment ===
 The ProjUmlEd4j can be installed from the Vitruv update site, see [[Getting-Started#Install_from_Update_Site | Install from Update Site]]
 
-The source code and further information on the development can be found in the GitHub-Repository for Vitruv-Views.
+The source code and further information on the development can be found in the [https://github.com/vitruv-tools/Vitruv-Views GitHub-Repository for Vitruv-Views].
 
 === Using the editor ===
 Assuming you have installed the editor in your Eclipse from the update site, you simply need to do the following:

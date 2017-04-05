@@ -7,6 +7,8 @@
 
 [[Domains and Applications]]
 
+[[Views]]
+
 [[Testing]]
 
 === Consistency Preservation ===

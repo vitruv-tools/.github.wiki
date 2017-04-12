@@ -2,7 +2,14 @@
 
 The ''reactions language'' was formerly called ''response language''. Some of the documentation still following this naming scheme.
 
-== Separation of responses and repair routines ==
+== Conceptual Decisions ==
+
+=== Reactions ===
+* Reactions can specify a single element type of whose creation/deletion/insertion/removal to react to
+** Sometime it may seem reasonable to specifiy multiple elements, because one wants to react to any of them but they do not have a common superclass to specify
+** We decided not to allow to define multiple elements because we then have to determine a common supertype which, on the one hand, may just be EObject, which is not very helpful, or, on the other hand, may be ambiguous as both classes implement the same, different metaclasses, so we may pick an arbitrary common supertype, which could be confusing for the user.
+
+=== Separation of responses and repair routines ===
 * The original response language allowed the definition of responses and repair routines with the following characteristics:
 ** Repair routines define reusable routines for restoring a specific consistency/semantic overlap after a certain kind of modification of its elements
 ** Responses define in reaction to which events (changes) a repair routine is called (i.e. when a semantic overlap may get inconsistent due to a change)

@@ -4,10 +4,16 @@ On this page, we will collect information about how to test the Vitruv framework
 
 == Applications ==
 
-For testing applications, the ''VitruviusChangePropagationTest'' base class is provided. It requires the specification of three methods:
-# ''createMetamodels'': Returns the metamodels that are relevant the application test
-# ''createChangePropagationSpecifications'': Returns the ''ChangePropagationSpecification'' developed for the applications, e.g., using the Reactions language
-# ''initializeTestModel'': Initializes the test source model and is automatically called during the initialization of each test case. It can be used to initialize a common test model for all tests so that is must not be implemented for each test case. 
+For testing applications, the ''VitruviusApplicationTest'' base class is provided. It requires the specification of four methods:
+# ''getVitruvDomains'': Returns the domains that are relevant for the application test
+# ''createChangePropagationSpecifications'': Returns the ''ChangePropagationSpecification''s developed for the applications, e.g., using the Reactions language
+# ''setup'': Is automatically called before each test case. It is intended to initialize the test source model. It can be used to initialize a common test model for all tests so that is must not be implemented for each test case. 
+# ''cleanup'': Is automatically called after each test case. Can be used for cleanup operations or be left blank if not needed.
+
+If provides several methods that can be used in tests, especially:
+# ''createAndSynchronizeModel'': Creates a model with a given root element and a given path, propagates the model creation change and starts recording further changes
+# ''saveAndSynchronizeChanges'': Saves the model of the given element and propagates all changes performed within that model since last change propagation
+# For further utility methods see the class documentation.
 
 === Debug Output ===
 

@@ -1,4 +1,9 @@
-== Setup ==
+== Vitruv in a Nutshell ==
+# Download [https://www.eclipse.org/downloads/packages/eclipse-ide-java-and-dsl-developers/neon3 Eclipse Neon]
+# Install features required for your use case from the [https://vitruv-tools.github.io/updatesite/nightly Vitruv update site]
+# Import only projects of plug-ins that you want to modify from [https://github.com/vitruv-tools/Vitruv Vitruv GitHub repository] 
+
+== Detailed Setup ==
 
 Basically, you need to perform two steps to use or develop for Vitruv:
 # Download and run a '''Neon''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/neonr ''Eclipse Modeling Tools''] 

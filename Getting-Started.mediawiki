@@ -2,9 +2,10 @@
 
 Basically, you need to perform two steps to use or develop for Vitruv:
 # Download and run a '''Neon''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/neonr ''Eclipse Modeling Tools''] 
-# Install or import the required Vitruv plug-ins. You have to options for that:
-## Install them from our (nightly) update site, see [[Getting Started#Install From Update Site|Install from Update Site]]
-## Get the sources from GitHub and import the projects into your workspace, see [[Getting Started#Download from GitHub|Download from GitHub]]
+# Install or import the required Vitruv plug-ins. You have three options for that:
+## Install all of them from our (nightly) update site, see [[Getting Started#Install From Update Site|Install from Update Site]]
+## Get the sources from GitHub and import all projects that you need into your workspace, see [[Getting Started#Download from GitHub|Download from GitHub]]
+## Preferred option: Install all plug-ins from the update site (as described for the first option), clone the GitHub repository but import ''only the projects of the plug-ins that you want to modify or extend'' (as described for the second option). (If an Eclipse plug-in is installed ''and'' opened as a project in the workspace, Eclipse automatically replaces the installed version with the workspace version.)  
 
 === Install from Update Site ===
 
@@ -17,23 +18,17 @@ Basically, you need to perform two steps to use or develop for Vitruv:
 Before downloading and using our sources from GitHub, you have to install some required Eclipse Plug-ins manually:
 * Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
 * Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
-* Xcore 1.4.0
+* [https://kit-sdq.github.io/updatesite/ SDQ Commons]
 * Optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
 
-Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework you have two possibilities:
-# Manual checkout
-#* Clone the Git repository from the [https://github.com/vitruv-tools/Vitruv/ Vitruvius GitHub Repository]
-#* Initialize the submodule for commons projects: run "git submodule init" and "git submodule update" in the repository directory
+Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework:
+# Clone the Vitruvius repository and import projects from it
 #* Right click in the Eclipse ''Package Explorer'' view: ''Import -> Git -> Projects from Git''
-#* In the wizard, select your repository clone and disable ''Search for nested projects'' on the projects selection page
-#* Note that you need at least all projects named ''tools.vitruv.framework.*'' to build a minimal working copy of Vitruvius
-# ''Team project set''
-#* We provide a team project set, which contains ''working sets'' for a better overview and which you can directly import to your Eclipse: [https://raw.githubusercontent.com/vitruv-tools/Vitruv/master/tools.vitruv.basic.psf Basic Team Project Set] 
-#* The team project set contains the framework projects and DSLs for developing new applications (consistency specifications between two metamodel)
-#* In general, you should use that team project set and additionally import the [[domains and applications]] that you actually need from other repositories.
-#* To import a ''Team Project Set'', right click in the Eclipse ''Package Explorer'' view: ''Import -> Team -> Team Project Set''. Then you have two possibilities:
-#** 'URL': Use the URL of the ''Team Project Set'' within the GitHub repository to checkout the project set.
-#** 'File': Download the ''Team Project Set'' file and import it from you local drive. Since access to GitHub URLs does potentially not work, you may have to use this version, which is why we provide a link to the raw file as well.
+#* (If you also want to modify or extend the SDQ Commons submodule, the check the box "Clone submodules" in the wizard, but make sure to [https://sdqweb.ipd.kit.edu/wiki/Git_submodules checkout a branch in the submodule] before you start changing the submodule code) 
+#* Import only those projects of the plug-ins that you want to modify or extend
+#** You can set the scope of the wizard to the folder "bundles" or one of its subfolders in the "Working Tree" to only obtain relevant import suggestions
+#** Select as few projects from the list as necessary. (To modify the reactions language, for example, you would only import projects named "tools.vitruv.dsls.reactions.*" in the "dsls" subfolder of the "bundles" folder.)
+#** Note that you need at least all projects named ''tools.vitruv.framework.*'' to build a minimal working copy of Vitruvius
 
 '''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
 * Open the preferences window: ''Window -> Preferences''

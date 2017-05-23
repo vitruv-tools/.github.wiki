@@ -37,7 +37,7 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 
 === Selecting Required Plug-ins ===
 
-Vitruv consists of several plug-ins, separated into different categories. We provide some predefined team project sets for different purposes to ease the selection of required plug-ins.
+Vitruv consists of several plug-ins, separated into different categories.
 
 There are three categories of user that require different plug-ins to be imported to their workspace:
 * Vitruvius Framework Developers

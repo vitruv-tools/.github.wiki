@@ -15,6 +15,12 @@ If provides several methods that can be used in tests, especially:
 # ''saveAndSynchronizeChanges'': Saves the model of the given element and propagates all changes performed within that model since last change propagation
 # For further utility methods see the class documentation.
 
+=== Test runtime projects ===
+
+For each test case, two projects get created: one for the project itself and one for the VSUM information.
+By default, these projects are placed in a temporary folder. To specify a specific folder in which the test projects shall be stored, the VM argument ''testWorkspacePath'' can be set. For examples, specifying ''-DtestWorkspacePath=TEST'' would place the projects in the folder with the absolute system path ''TEST''.
+
+
 === Debug Output ===
 
 For debug outputs, we use the Apache Log4j logger. Within a Reactions specifications, a logger can be addressed as ''logger'' in each code block.

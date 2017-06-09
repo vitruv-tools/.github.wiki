@@ -1,5 +1,5 @@
 == Vitruv in a Nutshell ==
-# Download [https://www.eclipse.org/downloads/packages/eclipse-ide-java-and-dsl-developers/neon3 Eclipse Neon]
+# Download [https://http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/neon3 Eclipse Neon]
 # Install features required for your use case from the [https://vitruv-tools.github.io/updatesite/nightly Vitruv update site]
 # Import only projects of plug-ins that you want to modify from [https://github.com/vitruv-tools/Vitruv Vitruv GitHub repository] 
 
@@ -23,7 +23,7 @@ Basically, you need to perform two steps to use or develop for Vitruv:
 Before downloading and using our sources from GitHub, you have to install some required Eclipse Plug-ins manually:
 * Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
 * Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
-* [https://kit-sdq.github.io/updatesite/ SDQ Commons] from their update site (Help - Install New Software... - Add...)
+* [https://kit-sdq.github.io/updatesite/nightly/ SDQ Commons] from their update site (Help - Install New Software... - Add...)
 * Optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
 
 Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework:

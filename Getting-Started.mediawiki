@@ -8,15 +8,15 @@
 Basically, you need to perform two steps to use or develop for Vitruv:
 # Download and run an '''Oxygen''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/oxygenr ''Eclipse Modeling Tools''] 
 # Install or import the required Vitruv plug-ins. You have three options for that:
-## Install all of them from our (nightly) update site, see [[Getting Started#Install From Update Site|Install from Update Site]]
-## Get the sources from GitHub and import all projects that you need into your workspace, see [[Getting Started#Download from GitHub|Download from GitHub]]
+## Install all of them from our (nightly) update site, see [[Getting Started#Install_from_Update_Site|Install from Update Site]]
+## Get the sources from GitHub and import all projects that you need into your workspace, see [[Getting Started#Download_from_GitHub|Download from GitHub]]
 ## Preferred option: Install all plug-ins from the update site (as described for the first option), clone the GitHub repository but import ''only the projects of the plug-ins that you want to modify or extend'' (as described for the second option). (If an Eclipse plug-in is installed ''and'' opened as a project in the workspace, Eclipse automatically replaces the installed version with the workspace version.)  
 
 === Install from Update Site ===
 
-* Open your Eclipse and go to ''Help -> Install new software'' and search for our update site: [https://vitruv-tools.github.io/updatesite/nightly]
+* Open your Eclipse and go to ''Help -> Install new software'' and search for our update site: [http://vitruv.tools/updatesite/nightly]
 * Select the features you need, e.g., only the framework, the consistency-specification DSLs or even certain domains or applications that have been developed for Vitruv
-* For further information on the features you may need, see [[Getting Started#Selecting Required Plug-ins|Selecting Required Plug-ins]]
+* For further information on the features you may need, see [[Getting Started#Selecting_Required_Plug-ins|Selecting Required Plug-ins]]
 
 === Download from GitHub ===
 

@@ -1,6 +1,6 @@
 == Vitruv in a Nutshell ==
 # Download [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/oxygenr Eclipse Oxygen] (preferably the Modeling Tools)
-# Install features required for your use case from the [https://vitruv-tools.github.io/updatesite/nightly Vitruv update site]
+# Install features required for your use case from the [http://vitruv.tools/updatesite/nightly Vitruv update site]
 # Import only projects of plug-ins that you want to modify from [https://github.com/vitruv-tools/Vitruv Vitruv GitHub repository] 
 
 == Detailed Setup ==

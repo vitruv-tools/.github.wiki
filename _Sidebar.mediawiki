@@ -18,6 +18,7 @@ __NOTOC__
 
 [[The Reactions Language]]
 
+[[The Mappings Language]]
 
 === Test & Build ===
 

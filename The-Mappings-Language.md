@@ -32,3 +32,6 @@ To test you changes to the mappings language, start a new Eclipse from your firs
 1. tools.vitruv.framework.tests.util 
 
 Run or debug the "AddressesXRecipientsTestSuite" as a JUnit Plug-In Test. All tests should always pass!
+
+# Reintegrating Previous Work
+To reintegrate the bidirectionalization technique for the previous mapping language prototype, which was presented in a [paper](http://nbn-resolving.org/urn:nbn:de:0074-1571-4) and a [technical report](http://dx.doi.org/10.5445/IR/1000052702), you have to reuse the code of a [branch of the old svn repository](https://svnserver.informatik.kit.edu/i43/svn/code/Vitruvius/branches/inversion2/trunk/edu.kit.ipd.sdq.vitruvius.framework.mir/src/edu/kit/ipd/sdq/vitruvius/framework/mir/inferrer/).

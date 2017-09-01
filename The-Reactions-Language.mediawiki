@@ -29,6 +29,10 @@ Consistency between two models is based on relations between elements of these m
 
 The correspondence model can be queried and modified by reactions. The matcher of a routine provides constructs for retrieving elements from the correspondence model, for example, the Java class corresponding to a UML class. In the action, correspondences can be added or removed between two objects,
 
+Correspondences can also be defined for metaclasses rather than model elements. This can be useful, if elements are needed once per application (singletons). For example, having a Java project, only one corresponding UML model may has to exist. This can be stored in a correspondence to a metaclass of the Java metamodel, e.g. a Package.
+Adding such a correspondence within a Reaction can look as follows:
+`add correspondence between ContainersPackage.Literals.Package and umlModel`
+whereas `ContainersPackage.Literals.Package` is the Package-EClass of the Java metamodel and `umlModel` is a reference to the uml model element.
 
 == Syntax ==
 
@@ -60,6 +64,25 @@ routine createJavaClass(uml.Class umlClass) {
 }
 ```
 
+== Statements ==
+
+=== Routines ===
+
+==== Match ====
+Matches are used to identify, if a consistency relation exists for the given elements which the routine can repair. Therefore, it is especially necessary to investigate the existing correspondences. Therefore, different statements are available:
+* `retrieve`: Retrieves elements from the correspondence model, with an optional prepended parameter assignment via `val NAME =`
+** `one`: For single element retrievals
+*** `asserted`: Asserts that a corresponding element exists and if not throws an exception
+*** `matching`: Looks for a corresponding element and aborts the routine execution if none is found
+*** `optional`: Retrieves a corresponding element if existing, but also proceeds if there is none
+** `many`: For many element retrievals
+* `require abscence of`: Requires the abscence of a corresponding element for the specified one
+* `check`: A generic check statement that has to evaluate to true to proceed
+** `asserted`: Throws an exception if the check fails
+** `matching`: Only stops proceeding with that routine if the check fails
+
+== Usage ==
+
 === Keywords ===
 
 The reactions language uses keywords defined in the Xtend language and additionally the following:
@@ -77,6 +100,7 @@ The reactions language uses keywords defined in the Xtend language and additiona
 * action
 * execute
 * call
+'Warning: This list is incomplete'
 
 === Writing code ===
 
@@ -87,4 +111,4 @@ The reactions language uses several Xtend code blocks for defining the logic of 
 
 == Writing an application ==
 
-To use the reactions language for writing an applications, you have to start an Eclipse in which the reactions language is installed, for example, an inner Eclipse from the Eclipse with your Vitruvius workspace. Then, you have to create an Eclipse Plug-in project for the application. Within this project, you create a file with the extension ''.reactions''. This file automatically opens with the reactions language editor. If it does not, the reactions language is not correctly installed in your Eclipse. After writing reactions in this document, you have to right-click on the Plug-in project within the '''Package Explorer''' (not Model Explorer or something else) and select "Generate MIR". The command generates the necessary code inside the src-gen folder. In the "mir.reactions" subfolder, an ''AbstractChangePropagationSpecification*'' class is created. You should extend this class with an empty, concrete class in a package that is exported by your Plug-in and can then be used in a VSUM to keep models consistent.
+To use the Reactions language for writing an application, you have to start an Eclipse in which the Reactions language is installed, for example, an inner Eclipse from the Eclipse with your Vitruvius workspace. Then, you have to create an Eclipse Plug-in project for the application. Within this project, you create a file with the extension ''.reactions''. This file automatically opens with the reactions language editor. If it does not, the reactions language is not correctly installed in your Eclipse. After writing reactions in this document, you have to right-click on the Plug-in project within the '''Package Explorer''' (not Model Explorer or something else) and select "Generate MIR". The command generates the necessary code inside the src-gen folder. In the "mir.reactions" subfolder, an ''AbstractChangePropagationSpecification*'' class is created. You should extend this class with an empty, concrete class in a package that is exported by your Plug-in and can then be used in a VSUM to keep models consistent.

@@ -37,7 +37,7 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 
 # Our continuous integration is based on Maven Tycho and Travis-CI. You need to run a continuous build after importing the sources.
 #* Navigate with the console to the Vitruv framework (cd .\git\Vitruv\)
-#* run mvn clean verify 
+#* run ''mvn clean verify'' 
 
 '''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
 * Open the preferences window: ''Window -> Preferences''

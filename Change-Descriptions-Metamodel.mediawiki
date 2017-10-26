@@ -42,7 +42,9 @@ Some compound changes group changes that semantically belong together
 #* Creation of an EObject, replacement of a single-valued EReference with that value and deletion of the old EObject
 
 == The Vitruvius Change ==
-The ''EChange'' is the most generic change type of the change descriptions metamodel. It is extended by all other change types. The '' Vitruvius Change'' is a base interface for all kinds of changes in Vitruvius and consists of EChanges that describe that change. Next, we give a short overview about all changes types are processed within the Vitruvius framework:  
+The ''EChange'' is the most generic change type of the change descriptions metamodel. It is extended by all other change types. The '' Vitruvius Change'' is a base interface for all kinds of changes in Vitruvius and consists of EChanges that describe that change. Next, we give a short overview about all changes types are processed within the Vitruvius framework.
+
+[[images/changetypes.png]]  
 * VitruviusChange: A ''vitruvius change'' is a base interface for all kinds of changes in Vitruvius.
 * AtomicChange: An ''atomic change'' is the smallest possible modification in a model (e.g., changing a property value). Such changes cannot be subdivided into two changes as they just affect a single value of a model.
 * CompositeChange: A ''composite change'' is composed of atomic changes.
@@ -52,4 +54,3 @@ The ''EChange'' is the most generic change type of the change descriptions metam
 * Original Change: An ''original change'' is performed by a user. It may trigger a consequential change due to consistency preservation.
 * ConsequentialChange: A ''consequential change'' is triggered through consistency preservation based on an original change.
 * PropagatedChange: A ''propagated change'' contains an original and consequential changes.
-[[images/changetypes.pdf]]

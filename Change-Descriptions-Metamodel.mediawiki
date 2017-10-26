@@ -52,3 +52,4 @@ The ''EChange'' is the most generic change type of the change descriptions metam
 * Original Change: An ''original change'' is performed by a user. It may trigger a consequential change due to consistency preservation.
 * ConsequentialChange: A ''consequential change'' is triggered through consistency preservation based on an original change.
 * PropagatedChange: A ''propagated change'' contains an original and consequential changes.
+[[images/Vitruv_ChangeTypes.pdf]]

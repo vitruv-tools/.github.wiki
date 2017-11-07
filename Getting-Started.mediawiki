@@ -21,22 +21,20 @@ Basically, you need to perform two steps to use or develop for Vitruv:
 === Download from GitHub ===
 
 Before downloading and using our sources from GitHub, you have to install some required Eclipse Plug-ins manually:
-* Xtext 2.10 (''Help -> Install Modeling Components'' in the ''Eclipse Modeling Tools'' Version)
-* Xtend 2.10 (is included in Xtext when installing from the ''Modeling Components'' menu)
-* [https://kit-sdq.github.io/updatesite/nightly/ SDQ Commons] from their update site (Help - Install New Software... - Add...)
+* Xtext and Xtend 2.12, if you do not have the ''Modeling Tools' version of Eclipse
+* All features under ''SDQ Commons'' and ''Demo Metamodels'' from our [https://kit-sdq.github.io/updatesite/nightly/ SDQ Update Site] (Help - Install New Software... - Add...)
 * Optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
 
 Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework:
 # Clone the Vitruvius repository and import projects from it
 #* Right click in the Eclipse ''Package Explorer'' view: ''Import -> Git -> Projects from Git''
-#* (If you also want to modify or extend the SDQ Commons submodule, the check the box "Clone submodules" in the wizard, but make sure to [https://sdqweb.ipd.kit.edu/wiki/Git_submodules checkout a branch in the submodule] before you start changing the submodule code) 
 #* Import only those projects of the plug-ins that you want to modify or extend
 #** You can set the scope of the wizard to the folder "bundles" or one of its subfolders in the "Working Tree" to only obtain relevant import suggestions
 #** Select as few projects from the list as necessary. (To modify the reactions language, for example, you would only import projects named "tools.vitruv.dsls.reactions.*" in the "dsls" subfolder of the "bundles" folder.)
 #** Note that you need at least all projects named ''tools.vitruv.framework.*'' to build a minimal working copy of Vitruvius
 
 # Our continuous integration is based on Maven Tycho and Travis-CI. You need to run a continuous build after importing the sources.
-#* Navigate with the console to the Vitruv framework (cd .\git\Vitruv\)
+#* Navigate with the console to the Vitruv framework (e.g. ''cd .\git\Vitruv\'')
 #* run ''mvn clean verify'' 
 
 '''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
@@ -50,16 +48,15 @@ Vitruv consists of several plug-ins, separated into different categories.
 
 There are three categories of user that require different plug-ins to be imported to their workspace:
 * Vitruvius Framework Developers
-** Developers of the framework should checkout and import the complete set of plug-ins, which are the one contained in the framework and the ones in domains and applications repositories
-** Changes in the framework may affect an plug-ins that is built on the framework
-** Plug-in projects that are not affected, not needed and/or for which dependencies are missing can be closed in the workspace
+** Developers of the framework should checkout and import the complete set of plug-ins, which are the one contained in the framework and the ones in domains and applications repositories.
+** Changes in the framework may affect a plug-in that is built on the framework.
+** Plug-in projects that are not affected, not needed and/or for which dependencies are missing can be closed in the workspace.
 * Vitruvius Application Developers
-** An application developer defines consistency specifications between metamodels
-** Required plug-ins are the framework and the DSLs (from this project, e.g. installed via the team project set), as well as the domains projects for the metamodels to define consistency for and the application projects for the metamodel pair to keep consistent
-** If you want to build a new application, you must only checkout the ''Basic Team Project Set''. If you write consistency specifications for metamodels that were already used in other applications, you can reuse the domain projects for this metamodel by importing them explicitly afterwards.
+** An application developer defines consistency specifications between metamodels.
+** Required plug-ins are the framework and the DSLs and the DSLs runtime extensions, as well as the domains projects for the metamodels to define consistency for and the application projects for the metamodel pair to keep consistent.
 * Vitruvius Application Users
-** An application user uses already defined applications to build a virtual metamodel that uses the consistency specifications to keep models consistent
-** Required plug-ins are the framework, the domain projects and the applications projects for the involved metamodels (DSLs are not required).
+** An application user uses already defined applications to build a virtual metamodel that uses the consistency specifications to keep models consistent.
+** Required plug-ins are the framework, the domain projects and the applications projects for the involved metamodels (DSLs are not required). They are best installed from the update site.
 
 === Miscellaneous ===
 

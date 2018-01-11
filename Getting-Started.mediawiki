@@ -33,9 +33,10 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 #** Select as few projects from the list as necessary. (To modify the reactions language, for example, you would only import projects named "tools.vitruv.dsls.reactions.*" in the "dsls" subfolder of the "bundles" folder.)
 #** Note that you need at least all projects named ''tools.vitruv.framework.*'' to build a minimal working copy of Vitruvius
 
-# Our continuous integration is based on Maven Tycho and Travis-CI. You need to run a continuous build after importing the sources.
-#* Navigate with the console to the Vitruv framework (e.g. ''cd .\git\Vitruv\'')
-#* run ''mvn clean verify'' 
+# Our continuous integration is based on Maven Tycho and Travis-CI. You need to run a Maven build after importing the sources, especially to generate the artifacts of the consistency preservation languages.
+## Navigate with the console to the Vitruv framework (e.g. ''cd .\git\Vitruv\'')
+## Run ''mvn clean verify'' 
+#* Alternatively, you can run the MWE2 workflows of the languages in Eclipse and let Eclipse build the projects, but this sometimes causes issues due to missing folders, so starting a Maven build is the more reliable option.
 
 '''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
 * Open the preferences window: ''Window -> Preferences''

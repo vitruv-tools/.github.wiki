@@ -56,3 +56,13 @@ The ''EChange'' is the most generic change type of the change descriptions metam
 * Original Change: An ''original change'' is performed by a user. It may trigger a consequential change due to consistency preservation.
 * ConsequentialChange: A ''consequential change'' is triggered through consistency preservation based on an original change.
 * PropagatedChange: A ''propagated change'' contains an original and consequential changes.
+
+
+== Change Visualization ==
+Vitruv provides an extension to visualize changes, both the originally performed ones and those performed by consistency preservation, in a table view. The extension can be installed from the updatesite or imported as an extension plugin from the main repository.
+
+The plugin is used to view, store, load and search propagation results of ''VirtualModel''s. It is implemented in a separate frame using a tree. It can be started from within Eclipse and as an offline application with no dependency to Eclipse or Vitruv. The offline application is not able to receive new change propagations, its single purpose is to load and visuale saved change propagations. For further information about the plugin and its code, see the javadoc and comments there.
+
+It is possible to toggle change visualization for a virtual model by right-clicking on the virtual model's project in the Eclipse package explorer, project explorer or sirius model explorer. Once activated, all changes are recorded and visualized in separate tabs of the ui if more than one virtual model is observed.
+
+It is also possible to use the plugin in headless mode with no immediate visualization and store the results in a file for later usage. This can be accomplished by adding the plugin's ''PropagatedChangeListener'' to a virtual model and calling ''ChangeVisualization.saveToFile(File)'' after all changes have been recorded. The listener is accessible through ''ChangeVisualization.getPropagatedChangeListener()'' and can be added to the virtual model via ''addPropagatedChangeListener(PropagatedChangeListener)''.

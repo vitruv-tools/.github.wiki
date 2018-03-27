@@ -1,4 +1,4 @@
-== Essential Change Descriptions Metamodel == 
+== Change Descriptions Metamodel == 
 
 We provide a metamodel for change descriptions. It provides metaclasses for all changes that can be performed in Ecore-based metamodels. 
 The metamodel focusses on atomic changes (those that can be expressed by the modification of a single model value) and also provides some compound changes that are of common interest

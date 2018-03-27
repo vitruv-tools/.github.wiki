@@ -14,7 +14,7 @@ __NOTOC__
 [[Views]]
 
 === Consistency Preservation ===
-[[Change Descriptions Metamodel]]
+[[Changes]]
 
 [[The Reactions Language]]
 

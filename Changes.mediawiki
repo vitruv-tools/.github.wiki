@@ -1,7 +1,9 @@
+== Essential Change Descriptions Metamodel == 
+
 We provide a metamodel for change descriptions. It provides metaclasses for all changes that can be performed in Ecore-based metamodels. 
 The metamodel focusses on atomic changes (those that can be expressed by the modification of a single model value) and also provides some compound changes that are of common interest
 
-== Atomic Changes ==
+=== Atomic Changes ===
 # Existence Changes
 #* Creation of an EObject
 #* Deletion of an EObject
@@ -18,7 +20,7 @@ The metamodel focusses on atomic changes (those that can be expressed by the mod
 #** Insertion of an EReference value
 #** Removal of an EReference value
 
-== Compound Changes ==
+=== Compound Changes ===
 There are some compound changes that are essential as they provide further information about an Ecore change operation
 # Unset Changes
 #* Unsetting an EAttribute
@@ -42,7 +44,7 @@ Some compound changes group changes that semantically belong together
 #* Creation of an EObject, replacement of a single-valued EReference with that value and deletion of the old EObject
 
 == The Vitruvius Change ==
-The ''EChange'' is the most generic change type of the change descriptions metamodel. It is extended by all other change types. The '' Vitruvius Change'' is a base interface for all kinds of changes in Vitruvius and consists of EChanges that describe that change. Next, we give a short overview about all changes types are processed within the Vitruvius framework.
+The ''EChange'' is the most generic change type of the change descriptions metamodel. It is extended by all other change types. The '' Vitruvius Change'' is a base interface for all kinds of changes in Vitruvius, especially also sequences of changes, transactions and so on, and consists of EChanges that describe that change. Next, we give a short overview about all changes types are processed within the Vitruvius framework.
 
 [[images/vitruvchanges.png]]  
 * VitruviusChange: A ''vitruvius change'' is a base interface for all kinds of changes in Vitruvius.

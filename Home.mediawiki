@@ -4,10 +4,9 @@ __NOTOC__
 
 Vitruv is developed by members of the chair for software design and quality ([https://sdq.ipd.kit.edu SDQ]) at Karlsruhe Institute of Technology (KIT).
 
-
 For more information, take a look into this Wiki or contact us via [mailto:vitruvius-dev@ira.uka.de].
 
-You find all Vitruv projects, including application projects, in our [https://github.com/vitruv-tools GitHub Organization].
+You find all Vitruv projects, including application projects, in our [https://github.com/vitruv-tools GitHub organization].
 
 == Concept ==
 The Vitruv approach implements the concept of dynamically created 

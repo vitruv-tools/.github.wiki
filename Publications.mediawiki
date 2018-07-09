@@ -1,4 +1,3 @@
-= Publications =
 ''These publication are not up-to-date''.
 
 * Erik Burger, Victoria Mittelbach, and Anne Koziolek. Model-driven consistency preservation in cyber-physical systems. In ''Proceedings of the 11th Workshop on Models@run.time co-located with ACM/IEEE 19th International Conference on Model Driven Engineering Languages and Systems (MODELS 2016)'', Saint Malo, France, October 2016. [http://sdqweb.ipd.kit.edu/publications/bibtex-inproceedings_burger_bib.html#burger2016b bib]  

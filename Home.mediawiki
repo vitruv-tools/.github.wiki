@@ -1,6 +1,6 @@
 __NOTOC__
 
-= Welcome to the Vitruv Wiki! =
+= Welcome to the Vitruv Wiki =
 
 Vitruv is developed by members of the chair for software design and quality ([https://sdq.ipd.kit.edu SDQ]) at Karlsruhe Institute of Technology (KIT).
 

@@ -20,7 +20,9 @@ __NOTOC__
 
 [[The Mappings Language]]
 
-=== Test & Build ===
+=== Contributing ===
+
+[[Development]]
 
 [[Testing]]
 

@@ -12,4 +12,12 @@ Maven Tycho performs four steps:
 
 == Travis CI ==
 
+We use Travis CI for performing the continuous integration after every commit, as well as every day.
+
+You can find the Travis builds here: [[https://travis-ci.org/vitruv-tools]]
+
+For the main project, you can find the build here: [[https://travis-ci.org/vitruv-tools/Vitruv]]
+
+Please check that your contributions successfully compile on that build server.
+
 ''to be continued''

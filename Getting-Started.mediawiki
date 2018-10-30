@@ -1,12 +1,12 @@
 == Vitruv in a Nutshell ==
-# Download [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/oxygenr Eclipse Oxygen] (preferably the Modeling Tools)
+# Download [http://www.eclipse.org/downloads/packages/release/photon/r/eclipse-modeling-tools Eclipse Photon] (preferably the Modeling Tools)
 # Install features required for your use case from the [http://vitruv.tools/updatesite/nightly Vitruv update site]
 # Import only projects of plug-ins that you want to modify from [https://github.com/vitruv-tools/Vitruv Vitruv GitHub repository] 
 
 == Detailed Setup ==
 
 Basically, you need to perform two steps to use or develop for Vitruv:
-# Download and run an '''Oxygen''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/oxygenr ''Eclipse Modeling Tools''] 
+# Download and run a '''Photon''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/photon/r/eclipse-modeling-tools ''Eclipse Modeling Tools''] 
 # Install or import the required Vitruv plug-ins. You have three options for that:
 ## Install all of them from our (nightly) update site, see [[Getting Started#Install_from_Update_Site|Install from Update Site]]
 ## Get the sources from GitHub and import all projects that you need into your workspace, see [[Getting Started#Download_from_GitHub|Download from GitHub]]
@@ -21,7 +21,7 @@ Basically, you need to perform two steps to use or develop for Vitruv:
 === Download from GitHub ===
 
 Before downloading and using our sources from GitHub, you have to install some required Eclipse Plug-ins manually:
-* Xtext and Xtend 2.12, if you do not have the ''Modeling Tools' version of Eclipse
+* Xtext and Xtend 2.14, if you do not have the ''Modeling Tools' version of Eclipse
 * All features under ''SDQ Commons'' and ''Demo Metamodels'' from our [https://kit-sdq.github.io/updatesite/nightly/ SDQ Update Site] (Help - Install New Software... - Add...)
 * Optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
 

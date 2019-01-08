@@ -1,12 +1,12 @@
 == Vitruv in a Nutshell ==
-# Download [http://www.eclipse.org/downloads/packages/release/photon/r/eclipse-modeling-tools Eclipse Photon] (preferably the Modeling Tools)
+# Download a current Eclipse release, e.g. [http://www.eclipse.org/downloads/packages/release/2018-12/r/eclipse-modeling-tools Eclipse 2018-12] (preferably the Modeling Tools)
 # Install features required for your use case from the [http://vitruv.tools/updatesite/nightly Vitruv update site]
 # Import only projects of plug-ins that you want to modify from [https://github.com/vitruv-tools/Vitruv Vitruv GitHub repository] 
 
 == Detailed Setup ==
 
 Basically, you need to perform two steps to use or develop for Vitruv:
-# Download and run a '''Photon''' release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/photon/r/eclipse-modeling-tools ''Eclipse Modeling Tools''] 
+# Download and run a current release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/2018-12/r/eclipse-modeling-tools ''Eclipse Modeling Tools''] 
 # Install or import the required Vitruv plug-ins. You have three options for that:
 ## Install all of them from our (nightly) update site, see [[Getting Started#Install_from_Update_Site|Install from Update Site]]
 ## Get the sources from GitHub and import all projects that you need into your workspace, see [[Getting Started#Download_from_GitHub|Download from GitHub]]

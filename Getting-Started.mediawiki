@@ -21,7 +21,7 @@ Basically, you need to perform two steps to use or develop for Vitruv:
 === Download from GitHub ===
 
 Before downloading and using our sources from GitHub, you have to install some required Eclipse Plug-ins manually:
-* Xtext and Xtend 2.14, if you do not have the ''Modeling Tools' version of Eclipse
+* Xtext and Xtend 2.16, if you do not have the ''Modeling Tools' version of Eclipse
 * All features under ''SDQ Commons'' and ''Demo Metamodels'' from our [https://kit-sdq.github.io/updatesite/nightly/ SDQ Update Site] (Help - Install New Software... - Add...)
 * Optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
 

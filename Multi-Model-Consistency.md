@@ -19,8 +19,9 @@ Throughout this exploration we will make the following conclusions/claims:
 2. We have to accept that attribute conflicts can be intentional.
 3. We should avoid transitional states.
 4. We should prevent the propagation of deprecated information.
-
-In sections [Element-Existence Check](./element-existence-check) and [Event-Validity Check](./event-validity-check),
+Multi-Model-Consistency#event-validity-check
+In sections [Element-Existence Check](./Multi-Model-Consistency#element-existence-check) 
+        and [Event-Validity Check](./Multi-Model-Consistency#event-validity-check),
 	we provide solution patterns for the implementation of transformations 
         using [the Reactions Language](./../The-Reactions-Language),
 	to concretize rules 1 and 4.
@@ -270,7 +271,7 @@ From this observation about change conflicts, we can derive following conclusion
 
 Element-creation conflicts can be prevented by "simply" checking, whether or not an element might already exist,
 	before any element creation.
-We discuss how this can be (systematically) realized in the [Element-Existence Check](./element-existence-check) section.
+We discuss how this can be (systematically) realized in the [Element-Existence Check](./Multi-Model-Consistency#element-existence-check) section.
 
 ### Deprecated Change Events
 
@@ -313,7 +314,7 @@ This may ultimately lead to a ping-pong between domains and produce a non-termin
 
 4. We should prevent the propagation of deprecated information.
 	
-We discuss how this can be realized in the [Event-Validity Check](./event-validity-check) section.
+We discuss how this can be realized in the [Event-Validity Check](./Multi-Model-Consistency#event-validity-check) section.
 
 (* Vitruvius handles user-changes slightly different, from transformation produced changes, 
 	because the consistency preservation framework works on internal copies of the models.

@@ -19,7 +19,7 @@ Throughout this exploration we will make the following conclusions/claims:
 2. We have to accept that attribute conflicts can be intentional.
 3. We should avoid transitional states.
 4. We should prevent the propagation of deprecated information.
-Multi-Model-Consistency#event-validity-check
+
 In sections [Element-Existence Check](./Multi-Model-Consistency#element-existence-check) 
         and [Event-Validity Check](./Multi-Model-Consistency#event-validity-check),
 	we provide solution patterns for the implementation of transformations 

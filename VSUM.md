@@ -1,0 +1,28 @@
+# The Virtual Single Underlying Model
+ The Vitruvius approach combines legacy metamodels in a non-invasive way to serve as a modular underlying model. This model is called virtual single underlying model (VSUM). The interface of the VSUM in the API is the 'VirtualModel'. 
+<!-- TODO add more -->
+
+Vitruvius enables delta-based consistency preservation of models. Delta-based means fine-granular change sequences. There is also the option to work with state-based changes, if fine-granular change sequences are not available.
+
+## Propagation of Change Sequences
+Delta-based consistency preservation is the standard procedure with Vitruvius.
+The 'VirtualModel' allows propagation of these fine-granular change sequences with the method 'propagateChange(VitruviusChange)'. This keeps all sub-models of the VSUM consistent.
+<!-- TODO add more -->
+
+## Propagation of State-based Differences
+State-based consistency preservation is used when there are no change sequences available and consistency needs to be preserved based on the changes between the previous and new state of a model. This approach comes explicitly second to delta-based consistency preservation. 
+
+The 'VirtualModel' allows propagation of state-based changes with the method 'propagateChangedState(Resource)'. This method takes the new state of a model as the input in form of a 'Resource'.
+The 'VirtualModel' then utilizes the 'StateChangePropagationStrategy' of the correlating Domain to translate the state-based changes to fine-granular change sequences (see [Domains](https://github.com/vitruv-tools/Vitruv/wiki/Domains-and-Applications#Domains). These change sequences are then propagated with 'propagateChange(VitruviusChange)'.
+
+### Challenges of State-based Differences
+There is potentially an unlimited number of (valid) change sequences that describe the changes between two states. This means there needs to be work done to determine which is the "right" change sequence, or if there even is such thing.
+
+Another problem of state-based differences is the loss of semantic information. Since the two states only provide only limited insight into the evolution of the model, some information is lost. For example, the order of fine-granular changes is lost.
+Moreover, renaming a model element cannot be differentiated from deleting that element and inserting another one.
+
+This motivates the need for heuristics that solve these problems. Since potential heuristics are dependent on the specific domains, the strategy mechanism (see [Domains](https://github.com/vitruv-tools/Vitruv/wiki/Domains-and-Applications#Domains) is a key feature since it allows domain-specific, state-based change propagation.
+
+
+
+<!-- TODO add more -->

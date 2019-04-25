@@ -20,6 +20,8 @@ __NOTOC__
 
 [[The Mappings Language]]
 
+[[VSUM]]
+
 [[Multi-Model-Consistency]]
 
 === Contributing ===

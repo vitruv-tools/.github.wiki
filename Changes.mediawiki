@@ -66,3 +66,6 @@ The plugin is used to view, store, load and search propagation results of ''Virt
 It is possible to toggle change visualization for a virtual model by right-clicking on the virtual model's project in the Eclipse package explorer, project explorer or sirius model explorer. Once activated, all changes are recorded and visualized in separate tabs of the ui if more than one virtual model is observed.
 
 It is also possible to use the plugin in headless mode with no immediate visualization and store the results in a file for later usage. This can be accomplished by adding the plugin's ''PropagatedChangeListener'' to a virtual model and calling ''ChangeVisualization.saveToFile(File)'' after all changes have been recorded. The listener is accessible through ''ChangeVisualization.getPropagatedChangeListener()'' and can be added to the virtual model via ''addPropagatedChangeListener(PropagatedChangeListener)''.
+
+== Change comparison ==
+Since the standard <code>equals(Object)</code> method only allows whether two changes are identical, not whether they are semantically equal even if they are two different instances, the interface <code>VitruviusChange</code> offers a method <code>changedEobjectEquals(VitruviusChange)</code> which checks whether the affected EObjects of this specific change are equal to the affected EObjects of the other change of the comparison.

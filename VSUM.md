@@ -1,5 +1,5 @@
 # The Virtual Single Underlying Model
- The Vitruvius approach combines legacy metamodels in a non-invasive way to serve as a modular underlying model. This model is called virtual single underlying model (VSUM). The interface of the VSUM in the API is the 'VirtualModel'. 
+ The Vitruvius approach combines legacy metamodels in a non-invasive way to serve as one single modular model. This model is called virtual single underlying model (VSUM). The interface of the VSUM in the API is the 'VirtualModel'. 
 <!-- TODO add more -->
 
 Vitruvius enables delta-based consistency preservation of models. Delta-based means fine-granular change sequences. There is also the option to work with state-based changes, if fine-granular change sequences are not available.

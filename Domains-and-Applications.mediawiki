@@ -7,7 +7,9 @@ Domains are defined in the ''tools.vitruv.domains.*'' namespace and are persiste
 Domains depend on the metamodels they represent. This is why most domains have further dependencies on the projects that define the metamodel. Dependencies for the different metamodels are presented in the following.
 
 == Strategies for State-based Change Propagation ==
-A domain has the option to implement a specific strategy for state-based change propagation. This strategy is used when there are no change sequences available and changes need to be propagated based on the difference between the old and new state of the domain's model. The default strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare]. If a domain requires another mechanism for state-based change propagation, a domain-specific strategy needs to be implemented. The domain-specific strategy needs to implement the interface [https://github.com/vitruv-tools/Vitruv/blob/master/bundles/framework/tools.vitruv.framework.metamodel/src/tools/vitruv/framework/domains/StateChangePropagationStrategy.xtend <code>StateChangePropagationStrategy</code>].
+A domain has the option to implement a specific strategy for state-based change propagation. This strategy is used when there are no change sequences available and changes need to be propagated based on the difference between the old and new state of the domain's model. The default strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare].
+
+If a domain requires another mechanism for state-based change propagation, a domain-specific strategy needs to be implemented. The domain-specific strategy needs to implement the interface [https://github.com/vitruv-tools/Vitruv/blob/master/bundles/framework/tools.vitruv.framework.metamodel/src/tools/vitruv/framework/domains/StateChangePropagationStrategy.xtend <code>StateChangePropagationStrategy</code>].
 
 == The Default State-based Change Propagation Strategy ==
 If there is no specific state-based change propagation strategy implemented, the default strategy is used.

@@ -13,7 +13,7 @@ The 'VirtualModel' allows propagation of these fine-granular change sequences wi
 State-based consistency preservation is used when there are no change sequences available and consistency needs to be preserved based on the changes between the previous and new state of a model. This approach comes explicitly second to delta-based consistency preservation. 
 
 The 'VirtualModel' allows propagation of state-based changes with the method 'propagateChangedState(Resource)'. This method takes the new state of a model as the input (its 'Resource' to be specific).
-The 'VirtualModel' then utilizes the 'StateChangePropagationStrategy' of the correlating Domain to translate the state-based changes to fine-granular change sequences (see [Domains](https://github.com/vitruv-tools/Vitruv/wiki/Domains-and-Applications#Domains). These change sequences are then propagated with 'propagateChange(VitruviusChange)'.
+The 'VirtualModel' then utilizes the 'StateChangePropagationStrategy' of the correlating Domain to translate the state-based changes to fine-granular change sequences (see [Domains](https://github.com/vitruv-tools/Vitruv/wiki/Domains-and-Applications#Strategies_for_Statebased_Change_Propagation)). These change sequences are then propagated with 'propagateChange(VitruviusChange)'.
 
 ### Challenges of State-based Differences
 There is potentially an unlimited number of (valid) change sequences that describe the changes between any two states. This means there needs to be work done to determine which is the "right" change sequence, or if there even is such thing.
@@ -21,7 +21,7 @@ There is potentially an unlimited number of (valid) change sequences that descri
 Another problem of state-based differences is the loss of semantic information. Since the two states only provide only limited insight into the evolution of the model, some information is lost. For example, the order of fine-granular changes is lost.
 Moreover, renaming a model element cannot be differentiated from deleting that element and inserting another one.
 
-This motivates the need for heuristics that solve these problems. Since potential heuristics are dependent on the specific domains, the strategy mechanism (see [Domains](https://github.com/vitruv-tools/Vitruv/wiki/Domains-and-Applications#Domains) is a key feature since it allows domain-specific, state-based change propagation.
+This motivates the need for heuristics that solve these problems. Since potential heuristics are dependent on the specific domains, the strategy mechanism (see [Domains](https://github.com/vitruv-tools/Vitruv/wiki/Domains-and-Applications#Strategies_for_Statebased_Change_Propagation)) is a key feature since it allows domain-specific, state-based change propagation.
 
 
 

@@ -13,7 +13,7 @@ If a domain requires another mechanism for state-based change propagation, a dom
 
 == The Default State-based Change Propagation Strategy ==
 If there is no specific state-based change propagation strategy implemented, the default strategy is used.
-This strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare] as baseline alogrithm. EMFCompare provides the differences between the two states in a own change format. These changes are replayed on a checkpoint of the old state of the model. The replay is observed by Vitruvius change recorders. These change recorders then provide fine-granular change sequences in the Vitruvius change format.
+This strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare] as baseline algorithm. EMFCompare provides the differences between the two states in an own change format. These changes are replayed on a checkpoint of the old state of the model. The replay is observed by Vitruvius change recorders. These change recorders then provide fine-granular change sequences in the Vitruvius change format.
 
 == Supported Domains ==
 

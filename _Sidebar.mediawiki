@@ -20,7 +20,7 @@ __NOTOC__
 
 [[The Mappings Language]]
 
-[[VSUM]]
+[[The Virtual Single Underlying Model]]
 
 [[Multi-Model-Consistency]]
 

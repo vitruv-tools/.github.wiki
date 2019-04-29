@@ -7,13 +7,13 @@ Domains are defined in the ''tools.vitruv.domains.*'' namespace and are persiste
 Domains depend on the metamodels they represent. This is why most domains have further dependencies on the projects that define the metamodel. Dependencies for the different metamodels are presented in the following.
 
 == Strategies for State-based Change Resolution ==
-A domain has the option to implement a specific strategy for resolving state-based changes. This strategy is used when there are no change sequences available and changes need to be propagated based on the difference between the old and new state of the domain's model. The strategy resolves state-based changes to fine granular change sequences. The default strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare].
+A domain has the option to implement a specific strategy for resolving state-based changes. This strategy is used when no change sequence between two states was tracked and changes need to be derived from the difference between the old and new state of the domain's model. The strategy resolves state-based changes to fine-grained change sequences. The [[Domains and Applications#The Default State-based Change Resolution Strategy|default strategy]] uses [https://www.eclipse.org/emf/compare/ EMFCompare] in its standard configuration.
 
-If a domain requires another mechanism for state-based change propagation, a domain-specific strategy needs to be implemented. The domain-specific strategy needs to implement the interface [https://github.com/vitruv-tools/Vitruv/blob/master/bundles/framework/tools.vitruv.framework.metamodel/src/tools/vitruv/framework/domains/StateBasedChangeResolutionStrategy.xtend <code>StateBasedChangeResolutionStrategy</code>].
+If a domain requires another mechanism for state-based change propagation, a domain-specific strategy needs to be implemented. The domain-specific strategy needs to implement the interface [https://github.com/vitruv-tools/Vitruv/blob/master/bundles/framework/tools.vitruv.framework.metamodel/src/tools/vitruv/framework/domains/StateBasedChangeResolutionStrategy.xtend <code>StateBasedChangeResolutionStrategy</code>] and needs to be returned by the domain-specific subtype of the `VitruvDomain` class.
 
 == The Default State-based Change Resolution Strategy ==
 If there is no specific state-based change propagation strategy implemented, the default strategy is used.
-This strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare] as the baseline algorithm. EMFCompare provides the differences between the two states in an own change format. These changes are replayed on a checkpoint of the old state of the model. The replay is observed by Vitruvius change recorders. These change recorders then provide fine-granular change sequences in the Vitruvius change format.
+This strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare] as the baseline algorithm. EMFCompare provides the differences between the two states in an own change format. These changes are replayed on a checkpoint of the old state of the model. The replay is observed by Vitruvius change recorders. These change recorders then provide fine-grained change sequences in the Vitruvius change format.
 
 == Supported Domains ==
 

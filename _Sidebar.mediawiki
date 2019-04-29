@@ -9,6 +9,8 @@ __NOTOC__
 
 [[Project Structure]]
 
+[[The Virtual Single Underlying Model | Virtual Single Underlying Model]]
+
 [[Domains and Applications]]
 
 [[Views]]
@@ -19,8 +21,6 @@ __NOTOC__
 [[The Reactions Language]]
 
 [[The Mappings Language]]
-
-[[The Virtual Single Underlying Model]]
 
 [[Multi-Model-Consistency]]
 

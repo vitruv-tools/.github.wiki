@@ -2,7 +2,7 @@
  The Vitruvius approach combines legacy metamodels in a non-invasive way to serve as one single modular model. This model is called a virtual single underlying model (VSUM). The interface of the VSUM in the API is the `VirtualModel`. 
 <!-- TODO add more -->
 
-Vitruvius enables _delta-based_ consistency preservation of models. Delta-based means that the sequence of changes between two models states is tracked, rather than operating _state-based_ by deriving changes from the old and new state of a model. There is also the option to work with state-based differencens if fine-grained change sequences are not available.
+Vitruvius enables _delta-based_ consistency preservation of models. Delta-based means that the sequence of changes between two models states is tracked, rather than operating _state-based_ by deriving changes from the old and new state of a model. There is also the option to work with state-based differences if fine-grained change sequences are not available.
 
 ## Propagation of Change Sequences
 Delta-based consistency preservation is the standard procedure with Vitruvius.
@@ -12,7 +12,7 @@ The `VirtualModel` allows propagation of these fine-grained change sequences wit
 ## Propagation of State-based Differences
 State-based consistency preservation is used when there are no change sequences available and consistency needs to be preserved based on the difference between the previous and new state of a model. This approach comes explicitly second to delta-based consistency preservation. 
 
-The `VirtualModel` allows propagation of state-based changes with the methods `propagateChangedState(Resource)` and `propagateChangedState(EObject)`. The first one takes the modified resource as input, whereas the second one takes the model root element as input. Apart from the different input, both methods are semantically identical.
+The `VirtualModel` allows propagation of state-based changes with the methods `propagateChangedState(Resource)` and `propagateChangedState(Resource, URI)`. Both methods take the modified `Resource` as input, which is either the model resource or the resource of a model root element. The second method also takes the old location of the `Resource` as a `URI` as input, to prevent problems when renaming or moving model elements. Apart from that difference, both methods are semantically identical.
 
 The `VirtualModel` then utilizes the `StateBasedChangeResolutionStrategy` of the correlating domain to translate the state-based changes to fine-grained change sequences (see [Domains](https://github.com/vitruv-tools/Vitruv/wiki/Domains-and-Applications#Strategies_for_Statebased_Change_Resolution)). These change sequences are then propagated with the ordinary `propagateChange(VitruviusChange)` method.
 

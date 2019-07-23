@@ -27,6 +27,8 @@ For debug outputs, we use the Apache Log4j logger. Within a Reactions specificat
 
 The granularity of the debug output can be specified for a logger by calling the ''setLevel(Level)'' method on it. When using a ''VitruviusChangePropagationTest'', the logger is automatically managed. The debug level can be specified by defining the VM argument ''logOutputLevel''. For example, specifying the parameter ''-DlogOutputLevel=DEBUG'' as a VM argument, the logger will output any logging information that is on debug level or above (warning, error etc.).
 
+It is also possible to enable the output of log information related to IDs (TUIDs/UUIDs) by setting the VM argument ''logOutputIdInfo', i.e. by specifying the parameter ''-DlogOutputIdInfo''.
+
 == Technical Hints ==
 
 === Running Application Tests ===

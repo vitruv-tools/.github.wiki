@@ -17,6 +17,8 @@ This strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare] as the base
 
 == Supported Domains ==
 
+If you want to use the yet supported domains, you can simply install them from our updatesite. The required dependencies will be installed automatically. If you want to have more sophisticated tooling for the domains (e.g. simulators and editors for the Palladio Component Model), you can install them from the appropriate updatesites of the tools.
+
 === Unified Modeling Language (UML) ===
 * The UML2 metamodel ships with EMF
 
@@ -25,7 +27,7 @@ This strategy uses [https://www.eclipse.org/emf/compare/ EMFCompare] as the base
 * JaMoPP 1.4.1 from the [http://update.jamopp.org/trunk/ nightly update site] (see [[Getting-Started#Installing_from_nightly_update_sites|Installing from update sites]]), do '''not''' use the Eclipse Marketplace as this will give you JaMoPP 1.4
 
 ===  Palladio Component Model (PCM) ===
-* "Palladio Bench Core Features" from the [https://sdqweb.ipd.kit.edu/wiki/PCM_nightly#PCM_Nightly nightly update site] (see [[Getting-Started#Installing_from_nightly_update_sites|Installing from update sites]])
+* "Palladio Bench Core Features" from the [https://updatesite.palladio-simulator.com/palladio-build-updatesite/releases/latest/ update site] (see [[Getting-Started#Installing_from_nightly_update_sites|Installing from update sites]])
 
 === Automotive Software Engineering Metamodel (ASEM) ===
 * ASEM metamodel from the GitHub project: [https://github.com/kit-sdq/ASEM]

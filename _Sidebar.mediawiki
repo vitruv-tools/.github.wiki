@@ -30,7 +30,7 @@ __NOTOC__
 
 [[Testing]]
 
-[[Continuous Integration]]
+[[Build and Continuous Integration|Build / Continuous Integration]]
 
 === Miscellaneous ===
 [[Design Decisions]]

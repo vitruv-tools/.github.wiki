@@ -1,0 +1,44 @@
+Our build and continuous integration / deployment is based on Maven Tycho and Travis-CI.
+
+Maven (Tycho) is used to build the projects, perform tests, package plugins to features and create an update site for them. Travis-CI provides the build server, which automatically executes the Maven build after pushing changes to the GitHub repository (branch updates or pull requests) and deploys the new artifacts to our nightly update site.
+
+== Maven Tycho ==
+
+Maven executes the plugins defined in its configurations (pom.xml files) and automatically determines a build ordner from the dependencies. However, from a logical point of view, Maven Tycho performs the follwing four steps:
+# Build plugins in the ''bundles'' folder
+# Build and run tests in the ''tests'' folder
+# Package plugins to features in the ''features'' folder
+# Create an update site in the ''releng'' folder
+
+Like in every Maven build, each project contains a pom.xml file, which defines the Maven plugins to execute for building the project. In case of our Tycho builds, we use pomless builds for most projects. This means that we defined the pomless extension for Maven in the `.mvn` folder of the repository, such that most of the projects derive a temporary pom.xml from the information defined in the `MANIFEST.MF` files of the projects.
+The pom.xml files are hierarchically structured, as each of them can reference a parent POM, from which information, such as plugin configurations, are inherited. The topmost parent POM of the repository is specified in `releng/tools.vitruv.parent`. That parent POM specifies the repositories, i.e. other update sites, on which this build depends. That parent POM finally dependency on the more general Vitruv parent POM, which is deployed to Maven Central. See the following sections for more information on that POM.
+
+In the following sections we introduce information about the Vitruv parent POM, as well as about specifics of our Maven build. These specifics especially come from our requirement not to commit generated code, which requires the build to be able to generate metamodel code and especially to compile Xtext languages.
+
+=== Vitruv Parent POM ===
+In the project [https://github.com/vitruv-tools/Maven-Build-Parent Maven Build Parent], a parent POM is defined for all Vitruv builds. It defines the configuration for all the central tools used in Vitruv and ensures that the appropriate versions of them are used in all of our builds. In consequence, each Vitruv project should define that POM as its parent. 
+
+To ensure that the parent POM can be easily used by each project, we deploy that POM to [https://mvnrepository.com/artifact/tools.vitruv/parent Maven Central].
+The deployment process is performed by hand activating the appropriate release profile. The process is described by [https://central.sonatype.org/pages/apache-maven.html Sonatype] in the ''Performing a Release Deployment'' section.
+Currently @HeikoKlare has the appropriate rights to perform the deployment, so please contact him for gettings appropriate rights as well, if necessary.
+
+The parent POM configures the necessary Maven plugins for Tycho, Xtend, Source Feature generation and so on. Additionally, it defines two profiles for specific situations that will be discussed in the following.
+
+=== Metamodel Generation ===
+The Maven build automatically generated the source code from Ecore metamodels. To achieve that, the Vitruv Parent POM defines a `metamodel-generation` profile, which is able to execute an MWE2 workflow that generates code from defined genmodels. Projects that define metamodels for which code has to be generated need to activate and configure that profile. To activate the profile, the projects needs to contain a marker file `.maven_enable_metamodel-generation` in the root folder. Additionally, the pom.xml has to define properties that define the local path of the MWE2 workflow specification (property `pathToMetamodelGenerationWorkflow`) and the local path to the folder in which the code shall be generated (property `metamodelGenerationTargetFolder`). Please take a look into the projects of the main Vitruv project to see how to define such a MWE2 workflow and how to properly configure Maven for that.
+
+=== Aggregated Update Site ===
+Our projects define ordinary Eclipse update site, which simply combine the features that are generated during the build and put them into categories. They also specify the source features to be available on the update site. Additionally, most of our projects currently contain aggregated update sites. These aggregated update sites ensure that all depdencies of the provided features can be resolved and that all version constraints can be met. To build such an aggregated update site, the Vitruv Parent POM provides a profile that can be activated with a marker file `.maven_enable_configuration-aggregated-updatesite`. However, in the future we plan to remove the aggregated update sites from the individual projects and build that aggregation externally, to not confuse a project build with resolvability of dependencies.
+
+
+== Travis CI ==
+
+We use Travis CI for performing the continuous integration after every commit, as well as every day.
+
+You can find the Travis builds here: [[https://travis-ci.org/vitruv-tools]]
+
+For the main project, you can find the build here: [[https://travis-ci.org/vitruv-tools/Vitruv]]
+
+Please check that your contributions successfully compile on that build server.
+
+''to be continued''

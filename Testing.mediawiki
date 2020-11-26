@@ -4,16 +4,17 @@ On this page, we will collect information about how to test the Vitruv framework
 
 == Applications ==
 
-For testing applications, the ''VitruviusApplicationTest'' base class is provided. It requires the specification of four methods:
-# ''getVitruvDomains'': Returns the domains that are relevant for the application test
-# ''createChangePropagationSpecifications'': Returns the ''ChangePropagationSpecification''s developed for the applications, e.g., using the Reactions language
-# ''setup'': Is automatically called before each test case. It is intended to initialize the test source model. It can be used to initialize a common test model for all tests so that is must not be implemented for each test case. 
-# ''cleanup'': Is automatically called after each test case. Can be used for cleanup operations or be left blank if not needed.
+For testing applications, the ''VitruviusApplicationTest'' base class is provided. It uses JUnit 5 and requires the implementation of at least one method:
+* ''getChangePropagationSpecifications'': Returns the ''ChangePropagationSpecification''s developed for the applications, e.g., using the Reactions language.
 
-If provides several methods that can be used in tests, especially:
-# ''createAndSynchronizeModel'': Creates a model with a given root element and a given path, propagates the model creation change and starts recording further changes
-# ''saveAndSynchronizeChanges'': Saves the model of the given element and propagates all changes performed within that model since last change propagation
-# For further utility methods see the class documentation.
+It provides the complete infrastructure for tests by creating a test projects with a virtual model (V-SUM) and starting a change monitor for an internally managed resource set. This resource set can be considered a set of views, which can be modified and whose changes can be propagated to the virtual model by predefined methods, in particular:
+* ''resourceAt'': Returns or creates a resource, i.e., a view, at the specified path
+* ''from'': Returns the root element of the specified type from the specified resource or from the resource at the specified path
+* ''record'': Records changes performed on the specified objects or any contained objects within the specified lambda
+* ''saveAndPropagate'': Saves the changes performed in previous ''record'' calls and propagates them to the virtual model
+* ''propagate'': Is a convenience method for a combined ''record'' and ''saveAndPropagate''
+For further utility methods see the class documentation.
+For their usage, take a look at the existing tests, such as the ''SimpleChangesTests'' for the reactions language.
 
 === Test runtime projects ===
 

@@ -37,12 +37,13 @@ A prototype for the DSL generation profile can be found in the parent POM of the
 
 It is important that your dependencies are resolvable as Maven artifacts and not only from an update site, because the `xtext-maven-plugin` is not able to resolve them. Since we deploy our Vitruv builds only to p2 update sites but not to a Maven repository, other builds, like our [Vitruv-Applications-ComponentBasedSystems](https://github.com/vitruv-tools/Vitruv-Applications-ComponentBasedSystems), cannot easily resolve the dependencies. To circumenvent that problem, we added a framework wrapper in the CBS case study repository, which simply encapsulates all dependencies (both to the Vitruv framework as well as to domains) in a simple plugin project. This wrapper can then be used as an ordinary Maven dependency in the `xtext-maven-plugin` of the profile for DSL generation. For an example how to define such a wrapper see the [Vitruv Component Based System Application](https://github.com/vitruv-tools/Vitruv-Applications-ComponentBasedSystems/tree/master/releng/tools.vitruv.applications.cbs.frameworkwrapper) and the appropriate [Parent POM](https://github.com/vitruv-tools/Vitruv-Applications-ComponentBasedSystems/blob/master/releng/tools.vitruv.applications.cbs.parent/pom.xml).
 
-## Travis CI
+## GitHub Actions
 
-We use Travis CI for performing continuous integration and deployment after every commit, as well as every day.
+We use GitHub Actions for performing continuous integration and deployment after every commit, as well as every day.
 
-You can find the Travis builds here: [https://travis-ci.org/vitruv-tools](https://travis-ci.org/vitruv-tools) 
-
-For the main project, you can find the build here: [https://travis-ci.org/vitruv-tools/Vitruv](https://travis-ci.org/vitruv-tools/Vitruv)
+You can find the builds here: [https://github.com/vitruv-tools/Vitruv/actions](https://github.com/vitruv-tools/Vitruv/actions)
 
 Please check that your contributions successfully compile on that build server.
+Every pull request will be compiled automatically as a preliminary for merging it.
+
+Note that we do not use Travis CI anymore.

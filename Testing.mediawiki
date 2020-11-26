@@ -18,8 +18,11 @@ If provides several methods that can be used in tests, especially:
 === Test runtime projects ===
 
 For each test case, two projects get created: one for the project itself and one for the VSUM information.
-By default, these projects are placed in a temporary folder. To specify a specific folder in which the test projects shall be stored, the VM argument ''testWorkspacePath'' can be set. For examples, specifying ''-DtestWorkspacePath=TEST'' would place the projects in the folder with the absolute system path ''TEST''.
+These projects are placed within the JUnit workspace folder created by Eclipse for the workspace of the JUnit plug-in tests.
+By default, the projects will be deleted after the test was finished successfully. To retain the project files even if the tests were successfull or to also delete them even if they failed, you can set the system property ''vitruv.retainTestProjects'' to the values ''ALWAYS'' and ''NEVER''.
+For example, specifying ''-Dvitruv.retainTestProjects=ALWAYS'' would keep all project files generated during the test run.
 
+'''Note:''' The system property ''testWorkspacePath'', which we have previously used to specify a fixed folder for the workspace to not have it been placed somewhere in the system's temporary files, has been removed.
 
 === Debug Output ===
 

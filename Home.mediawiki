@@ -1,15 +1,15 @@
 __NOTOC__
 
-= Welcome to the Vitruv Wiki =
+= Welcome to the Vitruvius Wiki =
 
-Vitruv is developed by members of the chair for software design and quality ([https://sdq.ipd.kit.edu SDQ]) at Karlsruhe Institute of Technology (KIT).
+Vitruvius is developed by members of the chair for software design and quality ([https://sdq.ipd.kit.edu SDQ]) at Karlsruhe Institute of Technology (KIT).
 
 For more information, take a look into this Wiki or contact us via [mailto:vitruvius-dev@ira.uka.de].
 
-You find all Vitruv projects, including application projects, in our [https://github.com/vitruv-tools GitHub organization].
+You find all Vitruvius projects, including application projects, in our [https://github.com/vitruv-tools GitHub organization].
 
 == Concept ==
-The Vitruv approach implements the concept of dynamically created 
+The Vitruvius approach implements the concept of dynamically created 
 flexible views.
 
 The approach is based on the Orthographic Software Modeling (OSM) concept by 
@@ -66,6 +66,6 @@ the addition of new metamodels. Furthermore, the generation
 of views and synchronization transformations from declarative
 definitions relieves the user from implementing these views and transformations.
 
-==Vitruv for PCM and Java Code==
-We implemented an approach that uses Vitruv to keep Java Source Code and PCM instances consistent during the development of a software system.
+==Vitruvius for PCM and Java Code==
+We implemented an approach that uses Vitruvius to keep Java Source Code and PCM instances consistent during the development of a software system.
 Screencasts can be found under [https://sdqweb.ipd.kit.edu/vitruvius/VitruviusScreencasts].

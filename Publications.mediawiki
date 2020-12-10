@@ -1,1 +1,14 @@
 A list of publication on the Vitruv approach can be found [https://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv.html here].
+
+== Selected Publications ==
+* Heiko Klare, Max E. Kramer, Michael Langhammer, Dominik Werle, Erik Burger, and Ralf Reussner. ''Enabling consistency in view-based system development – The Vitruvius approach.'' Journal of Systems and Software, 171, 2021 [http://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv_bib.html#klare2021jss BibTeX] | [https://doi.org/10.1016/j.jss.2020.110815 DOI] | [http://www.sciencedirect.com/science/article/pii/S0164121220302144 WWW]
+
+== Student Theses ==
+* Timur Sağlam. ''A Case Study for Networks of Bidirectional Transformations.'' Master's thesis, Karlsruhe Institute of Technology (KIT), Karlsruhe, 2020. [http://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv_bib.html#saglam2020ma BibTex] | [http://dx.doi.org/10.5445/IR/1000120806 DOI] | [https://publikationen.bibliothek.kit.edu/1000120806 WWW]
+* Aurélien Pepin. ''Decomposition of Relations for Multi-model Consistency Preservation.'' Master's thesis, Karlsruhe Institute of Technology (KIT), Karlsruhe, 2019. [http://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv_bib.html#pepin2019ma BibTex] | [http://dx.doi.org/10.5445/IR/1000100374 DOI] | [https://publikationen.bibliothek.kit.edu/1000100374 WWW]
+* Torsten Syma. Multi-model Consistency through Transitive Combination of Binary Transformations. Master's thesis, Karlsruhe Institute of Technology (KIT), Karlsruhe, 2018. [http://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv_bib.html#syma2018ma BibTex] | [http://dx.doi.org/10.5445/IR/1000104128 DOI] | [https://publikationen.bibliothek.kit.edu/1000104128 WWW]
+
+== Dissertations ==
+* Max Emanuel Kramer. ''Specification Languages for Preserving Consistency between Models of Different Languages.'' PhD thesis, Karlsruhe Institute of Technology (KIT), Karlsruhe, Germany, 2017. [http://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv_bib.html#kramer2017a BibTeX] | [http://dx.doi.org/10.5445/IR/1000069284 DOI] | [http://publikationen.bibliothek.kit.edu/1000069284/4139803 WWW]
+* Michael Langhammer. ''Automated Coevolution of Source Code and Software Architecture Models.'' PhD thesis, Karlsruhe Institute of Technology (KIT), Karlsruhe, Germany, 2017. [http://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv_bib.html#langhammer2017a BibTeX] | [http://dx.doi.org/10.5445/IR/1000069366 DOI] | [https://publikationen.bibliothek.kit.edu/1000069366/4146687 WWW]
+* erik Burger. ''Flexible Views for View-based Model-driven Development.'' PhD thesis, Karlsruhe Institute of Technology, Karlsruhe, Germany, July 2014. [http://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv_bib.html#burger2014diss BibTex] | [http://dx.doi.org/10.5445/KSP/1000043437 DOI] | [http://digbib.ubka.uni-karlsruhe.de/volltexte/1000043437 WWW]

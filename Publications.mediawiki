@@ -1,4 +1,4 @@
-A complete list of publications on the Vitruv approach can be found [https://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv.html here].
+A complete list of publications on the Vitruvius approach can be found [https://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv.html here].
 
 == Selected Publications ==
 * Heiko Klare, Max E. Kramer, Michael Langhammer, Dominik Werle, Erik Burger, and Ralf Reussner. ''Enabling consistency in view-based system development – The Vitruvius approach.'' Journal of Systems and Software, 171, 2021 [http://sdq.ipd.kit.edu/fileadmin/publications/topics/vitruv_bib.html#klare2021jss BibTeX] | [https://doi.org/10.1016/j.jss.2020.110815 DOI] | [http://www.sciencedirect.com/science/article/pii/S0164121220302144 WWW]

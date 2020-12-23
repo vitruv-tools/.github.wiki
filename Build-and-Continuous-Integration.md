@@ -1,6 +1,6 @@
-Our build and continuous integration / deployment is based on Maven Tycho and Travis-CI.
+Our build and continuous integration / deployment is based on Maven Tycho and GitHub Actions.
 
-Maven (Tycho) is used to build the projects, perform tests, package plugins to features and create an update site for them. Travis-CI provides the build server, which automatically executes the Maven build after pushing changes to the GitHub repository (branch updates or pull requests) and deploys the new artifacts to our nightly update site.
+Maven (Tycho) is used to build the projects, perform tests, package plugins to features and create an update site for them. GitHub Actions are used for performing continuous integration and deployment by automatically executing the Maven build after pushing changes to the GitHub repository (pull requests, `master` changes and release tags) and deploys the new artifacts to our nightly or release (in case of a release tag) update site.
 
 ## Maven Tycho 
 
@@ -25,10 +25,10 @@ Currently @HeikoKlare has the appropriate rights to perform the deployment, so p
 The parent POM configures the necessary Maven plugins for Tycho, Xtend, Source Feature generation and so on. Additionally, it defines two profiles for specific situations that will be discussed in the following.
 
 ### Metamodel Generation 
-Our Maven builds automatically generates the source code from Ecore metamodels. To achieve that, the Vitruv parent POM defines a `metamodel-generation` profile, which is able to execute an MWE2 workflow that generates code from defined genmodels. Projects that define metamodels for which code has to be generated need to activate and configure that profile. To activate the profile, the projects needs to contain a marker file `.maven_enable_metamodel-generation` in their root folder. Additionally, the pom.xml has to define properties that define the local path of the MWE2 workflow specification (property `pathToMetamodelGenerationWorkflow`) and the local path to the folder in which the code shall be generated (property `metamodelGenerationTargetFolder`). Please take a look into the projects of the main Vitruv project to see how to define such an MWE2 workflow and how to properly configure Maven for that.
+Our Maven builds automatically generates the source code from Ecore metamodels using MWE2 workflows- The Vitruv parent POM defines `clean-mwe2` and `execute-mwe2` profiles, which execute the MWE2 workflows at `workflow/clean.mwe2` and `workflow/generate.mwe2` if existing and generates code from defined genmodels. . Please take a look into the projects of the main Vitruv project to see how to define such an MWE2 workflow.
 
 ### Aggregated Update Site
-Our projects define and generate ordinary Eclipse update sites, which simply combine the features that are generated during the build and put them into categories. They also specify the source features to be available on the update site. Additionally, most of our projects currently contain aggregated update sites. These aggregated update sites ensure that all depdencies of the provided features can be resolved and that all version constraints can be met. To build such an aggregated update site, the Vitruv parent POM provides a profile that can be activated with a marker file `.maven_enable_configuration-aggregated-updatesite`. However, in the future we plan to remove the aggregated update sites from the individual projects and build that aggregation externally, to not confuse a project build with resolvability of dependencies.
+Our projects define and generate ordinary Eclipse update sites, which simply combine the features that are generated during the build and put them into categories. They also specify the source features to be available on the update site. Additionally, most of our projects currently contain aggregated update sites. These aggregated update sites ensure that all depdencies of the provided features can be resolved and that all version constraints can be met. To build such an aggregated update site, a project must contain a `updatesite.aggr` file containing the aggregated updatesite specification. The Vitruv parent POM defines a profile that automatically builds that updatesite. However, in the future we plan to remove the aggregated update sites from the individual projects and build that aggregation externally, to not confuse a project build with resolvability of dependencies.
 
 ### DSLs Generation
 Vitruv provides DSLs for consistency specification, more precisely the Reactions and the Mappings language. These languages are defined with Xtext and consistency specifications written in those languages are transformed to Java code by the code generators of the languages. Since we do not commit generated code, this generation has to be performed by the Maven build. The parent POMs of the individual repositories define a profile for that generation. The profile is not part of the general Vitruv parent POM, because the profile has to define the individual dependencies of the applications to which the languages are applied (i.e. the metamodels they use), which depend on the repository (e.g. the framework project uses example metamodels such as families and persons, whereas the CBS case study uses PCM and Java, requiring different dependencies). 
@@ -43,7 +43,7 @@ We use GitHub Actions for performing continuous integration and deployment after
 
 You can find the builds here: [https://github.com/vitruv-tools/Vitruv/actions](https://github.com/vitruv-tools/Vitruv/actions)
 
-Please check that your contributions successfully compile on that build server.
+Please check that your contributions successfully compile there.
 Every pull request will be compiled automatically as a preliminary for merging it.
 
 Note that we do not use Travis CI anymore.

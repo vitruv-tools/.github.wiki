@@ -39,10 +39,16 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 ## Run ''mvn clean verify'' 
 #* Alternatively, you can run the MWE2 workflows within the projects to build the metamodel code and the languages in Eclipse and let Eclipse build the projects, but this sometimes causes issues due to missing folders, so starting a Maven build is the more reliable option.
 
-'''Important:''' Make sure that you set your workspace encoding in Eclipse to "UTF-8" (especially important for Windows users)
+=== Workspace Configuration ===
+Ensure that your workspace is configured properly for Vitruv. If it is not, you will usually face compile errors. A proper configuration especially concerns the workspace encoding, which must be set to "UTF-8" (especially important for windows users), and a proper Java compiler compliance level, which should be set to 11.
+
+; Encoding:
 * Open the preferences window: ''Window -> Preferences''
 * Open the page ''General -> Workspace'' and select enconding in the box ''Text file encoding''
 
+; Compliance level:
+* Open the preferences window: ''Window -> Preferences''
+* Open the page ''Java -> Compiler'' and select ''11'' in the dropdown menu for the ''Compiler compliance level''
 
 === Selecting Required Plug-ins ===
 

@@ -1,54 +1,38 @@
 == Vitruv in a Nutshell ==
-# Download a current Eclipse release, e.g. [http://www.eclipse.org/downloads/packages/release/2020-12/r/eclipse-modeling-tools Eclipse 2020-12] (preferably the Modeling Tools)
+# Download a current Eclipse release, e.g. [http://www.eclipse.org/downloads/packages/release/2021-06/r/eclipse-modeling-tools Eclipse 2021-06] (preferably the ''Modeling Tools'').
+# Install Xtext from the Eclipse Marketplace.
 # Install features required for your use case from the [http://vitruv.tools/updatesite/nightly Vitruv update site]
-# Import only projects of plug-ins that you want to modify from [https://github.com/vitruv-tools/Vitruv Vitruv GitHub repository] 
+# If you want to develop for Vitruv, import only projects of plug-ins that you want to modify from [https://github.com/vitruv-tools/Vitruv Vitruv GitHub repository]. Otherwise, create or import the projects you want to develop using vitruv.
 
-== Detailed Setup ==
+== Environment Setup ==
 
-Basically, you need to perform two steps to use or develop for Vitruv:
-# Download and run a current release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/2020-12/r/eclipse-modeling-tools ''Eclipse Modeling Tools''] 
-# Install or import the required Vitruv plug-ins. You have three options for that:
-## Install all of them from our (nightly) update site, see [[Getting Started#Install_from_Update_Site|Install from Update Site]]
-## Get the sources from GitHub and import all projects that you need into your workspace, see [[Getting Started#Download_from_GitHub|Download from GitHub]]
-## Preferred option: Install all plug-ins from the update site (as described for the first option), clone the GitHub repository but import ''only the projects of the plug-ins that you want to modify or extend'' (as described for the second option). (If an Eclipse plug-in is installed ''and'' opened as a project in the workspace, Eclipse automatically replaces the installed version with the workspace version.)  
+In either way you want to use Vitruv (be it for developing Vitruv or for using it), you first need to install a current Eclipse.
+So download and run a current release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/2021-06/r/eclipse-modeling-tools ''Eclipse Modeling Tools''].
 
-=== Install from Update Site ===
+Depending on whether you want to develop Vitruv or use it, you should either create an appropriate target platform and import the plug-ins you want to add or modify, or install the required features from our [http://vitruv.tools/updatesite/nightly update site].
 
-* Open your Eclipse and go to ''Help -> Install new software'' and search for our update site: [http://vitruv.tools/updatesite/nightly]
-* Select the features you need, e.g., only the framework, the consistency-specification DSLs or even certain domains or applications that have been developed for Vitruv
-* For further information on the features you may need, see [[Getting Started#Selecting_Required_Plug-ins|Selecting Required Plug-ins]]
+=== Developing Vitruv ===
+* Create a target platform:
+*# In Eclipse, open ''Window -> Preferences''.
+*# Select category ''Plug-in Development -> Target Platform''.
+*# ''Add'' a new target platform, choose to start with the default one.
+*# Give it a name (like "Vitruv") and add relevant features from the [http://vitruv.tools/updatesite/nightly update site]. To do so, click ''Add'' and select ''Software Site''. Then enter the [http://vitruv.tools/updatesite/nightly update site URL] and select the features you need (at least the ''Vitruv Framework'' features, probably the ''Vitruv Application Development'' features containing the consistency preservation languages, and maybe some domains, if required). See [[Getting Started#Environment Setup#Selecting Required Plug-ins|Selecting Required Plug-ins]] for more details.
+* Clone the GitHub repository and import ''only the projects of the plug-ins that you want to modify or extend'', see [[Getting Started#Workspace Setup|Workspace Setup]]. (If an Eclipse plug-in is installed / added to the target platform ''and'' opened as a project in the workspace, Eclipse automatically replaces the installed version with the workspace version.)  
+
+=== Using Vitruv ===
+* Install the required features from our (nightly) update site:
+*# Open your Eclipse and go to ''Help -> Install new software'' and search for our update site: [http://vitruv.tools/updatesite/nightly]
+*# Select the features you need, e.g., only the framework, the consistency-specification DSLs or even certain domains or applications that have been developed for Vitruv
+*# For further information on the features you may need, see [[Getting Started#Environment Setup#Selecting_Required_Plug-ins|Selecting Required Plug-ins]] 
 * You do not need to install any additional dependencies when installing Vitruv from our updatesite. All required tools and metamodels for the domains and applications are installed automatically.
+* Develop your projects with Vitruv, e.g., using the Vitruv wizard that is available via an icon in the toolbar.
 
-=== Download from GitHub ===
+=== Manual Setup ===
 
-Before downloading and using our sources from GitHub, you have to install some required Eclipse Plug-ins manually:
-* Xtext and Xtend 2.24 (via Eclipse MarketPlace)
+If you do not install the Vitruv features from our update site or provide them in a target platform, you need to install some required required Eclipse Plug-ins manually before downloading and using the code from GitHub:
 * All features under ''SDQ Commons'' and ''Demo Metamodels'' from our [https://kit-sdq.github.io/updatesite/nightly/ SDQ Update Site] (Help - Install New Software... - Add...)
 * Optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
-
-Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework:
-# Clone the Vitruvius repository and import projects from it
-#* Right click in the Eclipse ''Package Explorer'' view: ''Import -> Git -> Projects from Git''
-#* Import only those projects of the plug-ins that you want to modify or extend
-#** You can set the scope of the wizard to the folder "bundles" or one of its subfolders in the "Working Tree" to only obtain relevant import suggestions
-#** Select as few projects from the list as necessary. (To modify the reactions language, for example, you would only import projects named "tools.vitruv.dsls.reactions.*" in the "dsls" subfolder of the "bundles" folder.)
-#** Note that you need at least all projects named ''tools.vitruv.framework.*'' to build a minimal working copy of Vitruvius
-
-# Our continuous integration is based on Maven Tycho and GitHub Actions. You need to run a Maven build after importing the sources, especially to generate the artifacts of the consistency preservation languages.
-## Navigate with the console to the Vitruv framework (e.g. ''cd .\git\Vitruv\'')
-## Run ''mvn clean verify'' (in case of build failures try ''mvn clean verify -U'')
-#* Alternatively, you can run the MWE2 workflows within the projects to build the metamodel code and the languages in Eclipse and let Eclipse build the projects, but this sometimes causes issues due to missing folders, so starting a Maven build is the more reliable option.
-
-=== Workspace Configuration ===
-Ensure that your workspace is configured properly for Vitruv. If it is not, you will usually face compile errors. A proper configuration especially concerns the workspace encoding, which must be set to "UTF-8" (especially important for windows users), and a proper Java compiler compliance level, which should be set to 11.
-
-; Encoding:
-* Open the preferences window: ''Window -> Preferences''
-* Open the page ''General -> Workspace'' and select enconding in the box ''Text file encoding''
-
-; Compliance level:
-* Open the preferences window: ''Window -> Preferences''
-* Open the page ''Java -> Compiler'' and select ''11'' in the dropdown menu for the ''Compiler compliance level''
+'''However:''' This manual installation is not recommended. Better define a target platform with the Vitruv features that automatically resolved these dependencies.
 
 === Selecting Required Plug-ins ===
 
@@ -66,9 +50,34 @@ There are three categories of user that require different plug-ins to be importe
 ** An application user uses already defined applications to build a virtual metamodel that uses the consistency specifications to keep models consistent.
 ** Required plug-ins are the framework, the domain projects and the applications projects for the involved metamodels (DSLs are not required). They are best installed from the update site.
 
-=== Miscellaneous ===
+== Workspace Setup ==
 
-==== Installing from (Nightly) Update Sites ====
+Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv GitHub]. To get the source code of the Vitruvius framework:
+# Clone the Vitruvius repository and import projects from it
+#* Right click in the Eclipse ''Package Explorer'' view: ''Import -> Git -> Projects from Git''
+#* Import only those projects of the plug-ins that you want to modify or extend
+#** You can set the scope of the wizard to the folder "bundles" or one of its subfolders in the "Working Tree" to only obtain relevant import suggestions
+#** Select as few projects from the list as necessary. (To modify the reactions language, for example, you would only import projects named "tools.vitruv.dsls.reactions.*" in the "dsls" subfolder of the "bundles" folder.)
+
+# Our continuous integration is based on Maven Tycho and GitHub Actions. You need to run a Maven build after importing the sources, especially to generate the artifacts of the consistency preservation languages.
+## Navigate with the console to the Vitruv framework (e.g. ''cd .\git\Vitruv\'')
+## Run ''mvn clean verify'' (in case of build failures try ''mvn clean verify -U'')
+#* Alternatively, you can run the MWE2 workflows within the projects to build the metamodel code and the languages in Eclipse and let Eclipse build the projects, but this sometimes causes issues due to missing folders, so starting a Maven build is the more reliable option.
+
+=== Workspace Configuration ===
+Ensure that your workspace is configured properly for Vitruv. If it is not, you will usually face compile errors. A proper configuration especially concerns the workspace encoding, which must be set to "UTF-8" (especially important for windows users), and a proper Java compiler compliance level, which should be set to 11.
+
+; Encoding:
+* Open the preferences window: ''Window -> Preferences''
+* Open the page ''General -> Workspace'' and select enconding in the box ''Text file encoding''
+
+; Compliance level:
+* Open the preferences window: ''Window -> Preferences''
+* Open the page ''Java -> Compiler'' and select ''11'' in the dropdown menu for the ''Compiler compliance level''
+
+== Miscellaneous ==
+
+=== Installing from (Nightly) Update Sites ===
 * Open ''Help -> Install new software''
 * Input the update site (URL) in the search field
 * Select the required features from the list

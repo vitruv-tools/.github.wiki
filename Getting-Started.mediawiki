@@ -16,7 +16,7 @@ You should then install the required features from our [http://vitruv.tools/upda
 
 * Install the required features from our (nightly) update site:
 *# Open your Eclipse and go to ''Help -> Install new software'' and search for our update site: [http://vitruv.tools/updatesite/nightly]
-*# Select the features you need, e.g., only the framework, the consistency-specification DSLs or even certain domains or applications that have been developed for Vitruv
+*# Select the features you need, e.g., only the framework, the consistency specification DSLs or even certain domains or applications that have been developed for Vitruv
 *# For further information on the features you may need, see [[Getting Started#Selecting_Required_Plug-ins|Selecting Required Plug-ins]] 
 * You do not need to install any additional dependencies when installing Vitruv from our updatesite. All required tools and metamodels for the domains and applications are installed automatically.
 
@@ -84,7 +84,7 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 ## Navigate with the console to the Vitruv framework (e.g. ''cd .\git\Vitruv\'')
 ## Run ''mvn clean verify'' (in case of build failures try ''mvn clean verify -U'')
 #* Alternatively, you can run the MWE2 workflows within the projects to build the metamodel code and the languages in Eclipse and let Eclipse build the projects, but this sometimes causes issues due to missing folders, so starting a Maven build is the more reliable option.
-# In case there are still build failures within Eclipse, refresh the projects and potentially clean them (''Project'' -> ''Clean'') and build them anew.
+# In case there are still build failures within Eclipse, refresh the projects (select and press F5) and potentially clean them (''Project'' -> ''Clean'') and build them anew. In some cases, it may be necessary to delete all errors in the errors view by hand. For further information on potential problems, see [[Getting Started#Fixing_Common_IDE_Failures|Fixing Common IDE Failures]].
 
 === Workspace Configuration ===
 Ensure that your workspace is configured properly for Vitruv. If it is not, you will usually face compile errors. A proper configuration especially concerns the workspace encoding, which must be set to "UTF-8" (especially important for windows users), and a proper Java compiler compliance level, which should be set to 11.
@@ -98,6 +98,12 @@ Ensure that your workspace is configured properly for Vitruv. If it is not, you 
 * Open the page ''Java -> Compiler'' and select ''11'' in the dropdown menu for the ''Compiler compliance level''
 
 == Miscellaneous ==
+
+=== Fixing Common IDE Failures ===
+* Ensure that all artifacts (metamodels, languages etc.) have been generated, in the easiest case by running the Maven build
+* Ensure that all resources are present in Eclipse by performing a refresh (F5)
+* Rebuild all projects by cleaning them and performing a rebuild (''Project'' -> ''Clean'')
+* In case problems remain, try to manually delete all errors in the Eclipse Errors view and clean and rebuild the projects again.
 
 === Installing from (Nightly) Update Sites ===
 * Open ''Help -> Install new software''

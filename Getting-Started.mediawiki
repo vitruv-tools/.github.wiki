@@ -1,4 +1,5 @@
 == Vitruv in a Nutshell ==
+The most general steps to setup Vitruv for developing or using it are as follows. For detailed instructions, please read the information in the sections below.
 # Download a current Eclipse release, e.g. [http://www.eclipse.org/downloads/packages/release/2021-06/r/eclipse-modeling-tools Eclipse 2021-06] (preferably the ''Modeling Tools'').
 # Install Xtext from the Eclipse Marketplace.
 # Install features required for your use case from the [http://vitruv.tools/updatesite/nightly Vitruv update site]
@@ -7,7 +8,26 @@
 == Environment Setup ==
 
 In either way you want to use Vitruv (be it for developing Vitruv or for using it), you first need to install a current Eclipse.
-So download and run a current release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/2021-06/r/eclipse-modeling-tools ''Eclipse Modeling Tools''].
+So download and run a current release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/2021-06/r/eclipse-modeling-tools ''Eclipse Modeling Tools'']. Then, install Xtext from the Eclipse Marketplace.
+
+You should then install the required features from our [http://vitruv.tools/updatesite/nightly update site] and import those plug-ins you potentially want to add or modify (in case you want to develop Vitruv and not only use it) into your workspace.
+
+=== General Setup for Developing and/or Using Vitruv ===
+
+* Install the required features from our (nightly) update site:
+*# Open your Eclipse and go to ''Help -> Install new software'' and search for our update site: [http://vitruv.tools/updatesite/nightly]
+*# Select the features you need, e.g., only the framework, the consistency-specification DSLs or even certain domains or applications that have been developed for Vitruv
+*# For further information on the features you may need, see [[Getting Started#Selecting_Required_Plug-ins|Selecting Required Plug-ins]] 
+* You do not need to install any additional dependencies when installing Vitruv from our updatesite. All required tools and metamodels for the domains and applications are installed automatically.
+
+; Developing Vitruv
+In case you want to develop Vitruv, clone the GitHub repository and import ''only the projects of the plug-ins that you want to modify or extend'', see [[Getting Started#Workspace_Setup|Workspace Setup]]. (If an Eclipse plug-in is installed / added to the target platform ''and'' opened as a project in the workspace, Eclipse automatically replaces the installed version with the workspace version.) Be aware that code needs to be generated for several of the projects, which can most easily be achieved by performing a Maven build as explained in [[Getting Started#Workspace_Setup|Workspace Setup]].
+
+; Using Vitruv
+In case you only want to use Vitruv, you can develop your projects with Vitruv, e.g., using the Vitruv wizard that is available via an icon in the toolbar.
+
+<!--
+NOTE: Using a target platform is usually not feasible, because this only works if none of the dependencies has to be installed as an Eclipse plug-in (like every metamodel, Xtext language etc has to be).
 
 Depending on whether you want to develop Vitruv or use it, you should either create an appropriate target platform and import the plug-ins you want to add or modify, or install the required features from our [http://vitruv.tools/updatesite/nightly update site].
 
@@ -26,10 +46,11 @@ Depending on whether you want to develop Vitruv or use it, you should either cre
 *# For further information on the features you may need, see [[Getting Started#Selecting_Required_Plug-ins|Selecting Required Plug-ins]] 
 * You do not need to install any additional dependencies when installing Vitruv from our updatesite. All required tools and metamodels for the domains and applications are installed automatically.
 * Develop your projects with Vitruv, e.g., using the Vitruv wizard that is available via an icon in the toolbar.
+-->
 
 === Manual Setup ===
 
-If you do not install the Vitruv features from our update site or provide them in a target platform, you need to install some required required Eclipse Plug-ins manually before downloading and using the code from GitHub:
+If you do not install the Vitruv features from our update site or provide them in a target platform, you need to install some required Eclipse Plug-ins manually before downloading and using the code from GitHub:
 * All features under ''SDQ Commons'' and ''Demo Metamodels'' from our [https://kit-sdq.github.io/updatesite/nightly/ SDQ Update Site] (Help - Install New Software... - Add...)
 * Optional Eclipse Plug-ins, depending on which metamodels/domains you want to define or use consistency specifications for. For details about the domains and their dependencies, see [[Domains and Applications]].
 '''However:''' This manual installation is not recommended. Better define a target platform with the Vitruv features that automatically resolved these dependencies.
@@ -63,6 +84,7 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 ## Navigate with the console to the Vitruv framework (e.g. ''cd .\git\Vitruv\'')
 ## Run ''mvn clean verify'' (in case of build failures try ''mvn clean verify -U'')
 #* Alternatively, you can run the MWE2 workflows within the projects to build the metamodel code and the languages in Eclipse and let Eclipse build the projects, but this sometimes causes issues due to missing folders, so starting a Maven build is the more reliable option.
+# In case there are still build failures within Eclipse, refresh the projects and potentially clean them (''Project'' -> ''Clean'') and build them anew.
 
 === Workspace Configuration ===
 Ensure that your workspace is configured properly for Vitruv. If it is not, you will usually face compile errors. A proper configuration especially concerns the workspace encoding, which must be set to "UTF-8" (especially important for windows users), and a proper Java compiler compliance level, which should be set to 11.

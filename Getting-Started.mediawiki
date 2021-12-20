@@ -1,6 +1,6 @@
 == Vitruv in a Nutshell ==
 The most general steps to setup Vitruv for developing or using it are as follows. For detailed instructions, please read the information in the sections below.
-# Download a current Eclipse release, e.g. [http://www.eclipse.org/downloads/packages/release/2021-06/r/eclipse-modeling-tools Eclipse 2021-06] (preferably the ''Modeling Tools'').
+# Download an [http://www.eclipse.org/downloads/packages/release/2021-12/r/eclipse-modeling-tools Eclipse 2021-12] release (preferably the ''Modeling Tools'').
 # Install Xtext from the Eclipse Marketplace.
 # Install features required for your use case from the [http://vitruv.tools/updatesite/nightly Vitruv update site]
 # If you want to develop for Vitruv, import only projects of plug-ins that you want to modify from [https://github.com/vitruv-tools/Vitruv Vitruv GitHub repository]. Otherwise, create or import the projects you want to develop using vitruv.
@@ -8,7 +8,7 @@ The most general steps to setup Vitruv for developing or using it are as follows
 == Environment Setup ==
 
 In either way you want to use Vitruv (be it for developing Vitruv or for using it), you first need to install a current Eclipse.
-So download and run a current release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/2021-06/r/eclipse-modeling-tools ''Eclipse Modeling Tools'']. Then, install Xtext from the Eclipse Marketplace.
+So download and run a current release of ''Eclipse'', preferably the [http://www.eclipse.org/downloads/packages/release/2021-12/r/eclipse-modeling-tools ''Eclipse Modeling Tools'']. Then, install Xtext from the Eclipse Marketplace.
 
 You should then install the required features from our [http://vitruv.tools/updatesite/nightly update site] and import those plug-ins you potentially want to add or modify (in case you want to develop Vitruv and not only use it) into your workspace.
 

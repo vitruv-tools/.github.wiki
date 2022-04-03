@@ -43,7 +43,7 @@ We use GitHub Actions for performing continuous integration and deployment after
 
 You can find the builds here: [https://github.com/vitruv-tools/Vitruv/actions](https://github.com/vitruv-tools/Vitruv/actions)
 
-Please check that your contributions successfully compile there.
-Every pull request will be compiled automatically as a preliminary for merging it.
+Please check that your contributions successfully compile there.  
+Every pull request will be compiled and tested automatically as a preliminary for merging it. You can execute the tests against your local modifications by calling Maven with the `-Dvitruv.framework.path` and `-Dvitruv.domains.path` parameters as described here: [https://github.com/vitruv-tools/Vitruv-Applications-ComponentBasedSystems/pull/188]
 
 Note that we do not use Travis CI anymore.

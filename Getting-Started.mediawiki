@@ -80,9 +80,9 @@ Setup the workspace with the code from [https://github.com/vitruv-tools/Vitruv G
 #** You can set the scope of the wizard to the folder "bundles" or one of its subfolders in the "Working Tree" to only obtain relevant import suggestions
 #** Select as few projects from the list as necessary. (To modify the reactions language, for example, you would only import projects named "tools.vitruv.dsls.reactions.*" in the "dsls" subfolder of the "bundles" folder.)
 
-# Our continuous integration is based on Maven Tycho and GitHub Actions. You need to run a Maven build after importing the sources, especially to generate the artifacts of the consistency preservation languages.
-## Navigate with the console to the Vitruv framework (e.g. ''cd .\git\Vitruv\'')
-## Run ''mvn clean verify'' (in case of build failures try ''mvn clean verify -U'')
+# Our continuous integration is based on Maven Tycho and GitHub Actions. You need to run a Maven build after importing the sources, especially to generate the artifacts of the consistency preservation languages. To avoid incompatibilities of Maven versions, we provide a Maven wrapper (command ''mvnw'') in the repository to always use a version of Maven tested with Vitruv.
+## Navigate with the console to the Vitruv framework (e.g. ''cd ./git/Vitruv/'')
+## Run ''./mvnw clean verify'' (in case of build failures try ''./mvnw clean verify -U'')
 #* Alternatively, you can run the MWE2 workflows within the projects to build the metamodel code and the languages in Eclipse and let Eclipse build the projects, but this sometimes causes issues due to missing folders, so starting a Maven build is the more reliable option.
 # In case there are still build failures within Eclipse, refresh the projects (select and press F5) and potentially clean them (''Project'' -> ''Clean'') and build them anew. In some cases, it may be necessary to delete all errors in the errors view by hand. For further information on potential problems, see [[Getting Started#Fixing_Common_IDE_Failures|Fixing Common IDE Failures]].
 

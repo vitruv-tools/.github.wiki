@@ -17,11 +17,11 @@ You should then install the required features from our [nightly update site](htt
 * Install the required features from our (nightly) update site:
     1. Open your Eclipse and go to _Help -> Install new software_ and search for our nightly update site: http://vitruv.tools/updatesite/nightly/aggregated
     1. Select the features you need, e.g., only the framework, the consistency specification DSLs or even certain domains or applications that have been developed for Vitruv
-    1. For further information on the features you may need, see [Selecting Required Plug-ins](#Selecting_Required_Plug-ins) 
+    1. For further information on the features you may need, see [Selecting Required Plug-ins](#selecting-required-plug-ins) 
     1. You do not need to install any additional dependencies when installing Vitruv from our updatesite. All required tools and metamodels for the domains and applications are installed automatically.
 
 ### Developing Vitruv
-In case you want to develop Vitruv, clone the GitHub repository and import _only the projects of the plug-ins that you want to modify or extend_, see [Workspace Setup](#Workspace_Setup). (If an Eclipse plug-in is installed / added to the target platform _and_ opened as a project in the workspace, Eclipse automatically replaces the installed version with the workspace version.) Be aware that code needs to be generated for several of the projects, which can most easily be achieved by performing a Maven build as explained in [Workspace Setup](#Workspace_Setup).
+In case you want to develop Vitruv, clone the GitHub repository and import _only the projects of the plug-ins that you want to modify or extend_, see [Workspace Setup](#workspace-setup). (If an Eclipse plug-in is installed / added to the target platform _and_ opened as a project in the workspace, Eclipse automatically replaces the installed version with the workspace version.) Be aware that code needs to be generated for several of the projects, which can most easily be achieved by performing a Maven build as explained in [Workspace Setup](#workspace-setup).
 
 ### Using Vitruv
 In case you only want to use Vitruv, you can develop your projects with Vitruv, e.g., using the Vitruv wizard that is available via an icon in the toolbar.
@@ -52,7 +52,7 @@ Depending on whether you want to develop Vitruv or use it, you should either cre
 
 If you do not install the Vitruv features from our update site or provide them in a target platform, you need to install some required Eclipse Plug-ins manually before downloading and using the code from GitHub:
 * All features under _SDQ Commons_ (except the _MDSD Profiles Commons_), _Active Xtend Annotations_, and _Demo Metamodels_ from our [SDQ Update Site](https://kit-sdq.github.io/updatesite/release/)
-* Optional Eclipse Plug-ins, depending on which metamodels you want to define or use consistency specifications for. For details about the applications and their dependencies, see [Applications](#Applications).
+* Optional Eclipse Plug-ins, depending on which metamodels you want to define or use consistency specifications for. For details about the applications and their dependencies, see [Applications](applications).
 
 **However:** This manual installation is not recommended. Better define a target platform with the Vitruv features that automatically resolved these dependencies.
 
@@ -85,7 +85,7 @@ Setup the workspace with the code from GitHub, for framework development at leas
     1. Navigate with the console to the Vitruv framework (e.g. `cd ./git/Vitruv/`)
     1. Run `./mvnw clean verify`(in case of build failures try `./mvnw clean verify -U`)
     * Alternatively, you can run the MWE2 workflows within the projects to build the metamodel code and the languages in Eclipse and let Eclipse build the projects, but this sometimes causes issues due to missing folders, so starting a Maven build is the more reliable option.
-1. In case there are still build failures within Eclipse, refresh the projects (select and press F5) and potentially clean them (_Project_ -> _Clean_) and build them anew. In some cases, it may be necessary to delete all errors in the errors view by hand. For further information on potential problems, see [Fixing Common IDE Failures](#Fixing_Common_IDE_Failures).
+1. In case there are still build failures within Eclipse, refresh the projects (select and press F5) and potentially clean them (_Project_ -> _Clean_) and build them anew. In some cases, it may be necessary to delete all errors in the errors view by hand. For further information on potential problems, see [Fixing Common IDE Failures](#fixing-common-ide-failures).
 
 ## Workspace Configuration
 Ensure that your workspace is configured properly for Vitruv. If it is not, you will usually face compile errors. A proper configuration especially concerns the workspace encoding, which must be set to `UTF-8` (especially important for windows users), and a proper Java compiler compliance level, which should be set to 11.

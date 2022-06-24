@@ -4,7 +4,7 @@ This page contains miscellaneous information.
 
 ## Namespace migration script
 
-We used a script for the migration of Vitruvius namespaces with all references, and file and folder names from `edu.kit.ipd.sdq.vitruvius` to `tools.vitruvius`, which can also be reused for other purposes:
+We used a script for the migration of Vitruv namespaces with all references, and file and folder names from `edu.kit.ipd.sdq.vitruvius` to `tools.vitruvius`, which can also be reused for other purposes:
 
 ```bash
 function create_folder() {

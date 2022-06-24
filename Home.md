@@ -1,13 +1,13 @@
-# Welcome to the Vitruvius Wiki
+# Welcome to the Vitruv Wiki
 
-Vitruvius is developed by members of the [Depdability of Software-intensive Systems group (DSiS)](https://dsis.kastel.kit.edu) at the Karlsruhe Institute of Technology (KIT).
+Vitruv is developed by members of the [Depdability of Software-intensive Systems group (DSiS)](https://dsis.kastel.kit.edu) at the Karlsruhe Institute of Technology (KIT).
 
 For more information, take a look into this Wiki or contact us via [vitruvius-dev@ira.uka.de](mailto:vitruvius-dev@ira.uka.de).
 
-You find all Vitruvius projects, including application projects, in our [GitHub organization](https://github.com/vitruv-tools).
+You find all Vitruv projects, including application projects, in our [GitHub organization](https://github.com/vitruv-tools).
 
 ## Concept
-The Vitruvius approach implements the concept of dynamically created 
+The Vitruv approach implements the concept of dynamically created 
 flexible views.
 
 The approach is based on the Orthographic Software Modeling (OSM) concept by 
@@ -32,6 +32,6 @@ This separation of an abstract mapping between metamodels and the resulting sync
 ### Ease of Use
 If elements of different metamodels shall be displayed as a single element in a view type, then this information can be used to propose correspondence relations between these metamodels. In return, correspondence relations that link equivalent elements in different metamodels can be used to suggest view types that combine these elements. This should reduce the effort needed to develop new view types and ease the addition of new metamodels. Furthermore, the generation of views and synchronization transformations from declarative definitions relieves the user from implementing these views and transformations.
 
-## Vitruvius for PCM and Java Code
-We implemented an approach that uses Vitruvius to keep Java Source Code and PCM instances consistent during the development of a software system.
+## Vitruv for PCM and Java Code
+We implemented an approach that uses Vitruv to keep Java Source Code and PCM instances consistent during the development of a software system.
 Screencasts can be found under https://sdqweb.ipd.kit.edu/vitruvius/VitruviusScreencasts.

@@ -9,8 +9,6 @@ __NOTOC__
 
 === Components ===
 
-[[Project Structure]]
-
 [[The Virtual Single Underlying Model | Virtual Single Underlying Model]]
 
 [[Domains and Applications]]

@@ -5,7 +5,6 @@ __NOTOC__
 
 [[Getting Started]]
 
-=== Research ===
 [[Publications]]
 
 === Components ===
@@ -39,5 +38,3 @@ __NOTOC__
 [[Design Decisions]]
 
 [[Miscellaneous]]
-
-[[Publications]]

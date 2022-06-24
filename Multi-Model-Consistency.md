@@ -1,6 +1,6 @@
 # Transitive Change Propagation
 
-The Vitruvius framework allows the combination of Vitruvius-applications 
+The Vitruv framework allows the combination of Vitruv applications 
 	through the transitive execution of the model transformations.
 This is achieved by transitively propagating changes that are produced by transformations.
 Ideally this can be used to achieve multi-model consistency between more than two domains,
@@ -12,7 +12,7 @@ We want to provide some general guidelines on how to operationalize an individua
 	so that it can be (better) used in a transitive change propagation scenario,
 	independent of the other transformations.
 To explain why problems occur and how they can be avoided, 
-	we first have to explore how the transitive change propagation works (in the Vitruvius framework).
+	we first have to explore how the transitive change propagation works (in the Vitruv framework).
 Throughout this exploration we will make the following conclusions/claims:
 
 1. We have to prevent element-creation conflicts.
@@ -45,11 +45,11 @@ But on the flip-side, if the transformations are compatible,
 	multi-model consistency preservation is achievable, at least in some scenarios.
 -->
 
-## Change Propagation in Vitruvius
+## Change Propagation in Vitruv
 
 <!-- a single transformation -->
 Model transformations developed with the Reactions Language are always concerned with two meta-models (domains).
-One domain is monitored for changes by the Vitruvius framework. 
+One domain is monitored for changes by the Vitruv framework. 
 This is the source domain.
 The other domain is the target for changes produced by the developed transformations, 
 	as a response to the changes in the source domain.
@@ -61,7 +61,7 @@ A single Vitruv-application can employ multiple such transformations.
 The simplest use-case is an application that employs two opposite facing transformations 
 	to achieve a composed, quasi-bidirectional transformation between two domains.
 
-The default behavior of the Vitruvius framework only triggers transformations based on user-introduced changes.
+The default behavior of the Vitruv framework only triggers transformations based on user-introduced changes.
 This means that a model change _cs_ performed on a domain _ds_ that functions as the source domain of a transformation _T_,
 	employed by the Vitruv-application, 
 	triggers the execution of said transformation and produces new changes _ct_ in the target domain _dt_.
@@ -91,9 +91,9 @@ Because each transformation propagates a change from domain to domain,
 	and the transformations are transitively executed
 	we call this **transitive change propagation**.
 
-### _How can transitive change propagation be activated in Vitruvius?_
+### _How can transitive change propagation be activated in Vitruv?_
 
-In the Vitruvius framework, the transitive change propagation can be enabled on a per-domain basis.
+In the Vitruv framework, the transitive change propagation can be enabled on a per-domain basis.
 This is done by calling: 
 - `new ...DomainProvider().getDomain().enableTransitiveChangePropagation();`
 <!-- -->
@@ -290,7 +290,7 @@ Let us first differentiate a few concepts:
 
 It is important to note that apply and resolve do not have to occur together if multiple changes are pending.
 
-_How does this work in the Vitruvius framework (for transformation changes*)?_
+_How does this work in the Vitruv framework (for transformation changes*)?_
 <br>
 The framework monitors the model domains to detect changes.
 The detected change events are recorded.
@@ -316,7 +316,7 @@ This may ultimately lead to a ping-pong between domains and produce a non-termin
 	
 We discuss how this can be realized in the [Event-Validity Check](./Multi-Model-Consistency#event-validity-check) section.
 
-(* Vitruvius handles user-changes slightly different, from transformation produced changes, 
+(* Vitruv handles user-changes slightly different, from transformation produced changes, 
 	because the consistency preservation framework works on internal copies of the models.
 User-changes are recorded and then replayed on an internal copy of the model, 
 	applying and resolving each change one at a time.
@@ -628,7 +628,7 @@ However, it also removes the ability to react to transitional states,
 	(cleanup routines or propagation of information only relevant to the target model).
 As of now, it is unclear if or when this would be a problem, 
 	but it is imaginable that one could want to react to transitional states.
-Either way, since the Vitruvius framework does not perform this kind of change consolidation as of yet,
+Either way, since the Vitruv framework does not perform this kind of change consolidation as of yet,
 	we recommend using event validity checks.
 
 

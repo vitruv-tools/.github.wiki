@@ -11,9 +11,9 @@ __NOTOC__
 
 [[The Virtual Single Underlying Model | Virtual Single Underlying Model]]
 
-[[Domains and Applications]]
-
 [[Views]]
+
+[[Applications]]
 
 === Consistency Preservation ===
 [[Changes]]

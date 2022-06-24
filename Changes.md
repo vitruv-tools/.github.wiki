@@ -47,7 +47,7 @@ Some compound changes group changes that semantically belong together
 In Vitruv, there are two kinds of changes. First, there is the metamodel for atomic changes with the root type `EChange`. It is extended by all other types of atomic changes. The `VitruviusChange` is a base interface for all kinds of composed changes in Vitruv, especially sequences of changes, transactions and so on, and consists of `EChange`s that describe that change. Next, we give a short overview about all changes types are processed within the Vitruv framework.
 
 <!-- Image is outdated [[images/vitruvchanges.png]]  -->
-* `VitruviusChange`: A base interface for all kinds of changes in Vitruvius.
+* `VitruviusChange`: A base interface for all kinds of changes in Vitruv.
 * `EChange`: The smallest possible modification in a model (e.g., changing a property value). Such changes cannot be subdivided into two changes as they just affect a single value of a model.
 * `CompositeChange`: Composed of atomic changes.
 * `TransactionalChange`: Defines one or more `EChange`s, which have to be performed together. They were recorded together and have to be propagated to models completely or not at all.

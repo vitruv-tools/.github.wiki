@@ -1,6 +1,16 @@
 # Creating Views from V-SUM
 
-The `VirtualModel` interface representing a V-SUM implements the `ViewProvider` interface, such that views can be created from a `VirtualModel`. The interface provides the `createSelector` method, from which you receive a selector that allows you to select the elements you want to have in your view. You can then call `createView` on that selector to finally receive a view onto the `VirtualModel`. 
+The `VirtualModel` interface representing a V-SUM implements the `ViewProvider` interface, such that views can be created from a `VirtualModel`. The interface provides the `createSelector` method, from which you receive a selector that allows you to select the elements you want to have in your view. You can then call `createView` on that selector to finally receive a view onto the `VirtualModel`.
+
+Views can be decorated with different traits. They can record changes performed to the models within them using the `ChangeRecordingView` and they can derive changes from changed states of the models performed in external editor using the `ChangeDerivingView`. The latter uses a `StateBasedChangeResolutionStrategy`, which implements a heuristic to derive made changes.
+
+## Strategies for State-based Change Resolution
+A state-based change resolution can be used whenever no changes are tracked but need to be derived from the difference between the old and new state of models. Such a strategy resolves state-based changes to fine-grained change sequences. The [default streategy](#the-default-state-based-changeresolution-strategy) uses [EMFCompare](https://www.eclipse.org/emf/compare/) in its standard configuration.
+A custom strategy can be provided by implementing `StateBasedChangeResolutionStrategy` interface.
+
+## The Default State-based Change Resolution Strategy
+If there is no specific state-based change propagation strategy implemented, the default strategy can be used.
+This strategy uses [EMFCompare](https://www.eclipse.org/emf/compare/) as the baseline algorithm. EMFCompare provides the differences between the two states in an own change format. These changes are replayed on a checkpoint of the old state of the model. The replay is observed by Vitruv change recorders. These change recorders then provide fine-grained change sequences in the Vitruv change format.
 
 _This documentation needs to be and will be extended in the future._
 

@@ -63,21 +63,21 @@ If you do not install the Vitruv features from our update site or provide them i
 Vitruv consists of several plug-ins, separated into different categories.
 
 There are three categories of user that require different plug-ins to be imported to their workspace:
-* Vitruvius Framework Developers
+* Vitruv Framework Developers
     * Developers of the framework should checkout and import the complete set of plug-ins, which are the one contained in the framework and the ones in domains and applications repositories.
     * Changes in the framework may affect a plug-in that is built on the framework.
     * Plug-in projects that are not affected, not needed and/or for which dependencies are missing can be closed in the workspace.
-* Vitruvius Application Developers
+* Vitruv Application Developers
     * An application developer defines consistency specifications between metamodels.
     * Required plug-ins are the framework and the DSLs and the DSLs runtime extensions, as well as the domains projects for the metamodels to define consistency for and the application projects for the metamodel pair to keep consistent.
-* Vitruvius Application Users
+* Vitruv Application Users
     * An application user uses already defined applications to build a virtual metamodel that uses the consistency specifications to keep models consistent.
     * Required plug-ins are the framework, the domain projects and the applications projects for the involved metamodels (DSLs are not required). They are best installed from the update site.
 
 # Workspace Setup
 
-Setup the workspace with the code from GitHub, for framework development at least the [Vitruv-Change](https://github.com/vitruv-tools/Vitruv-Change) and the [Vitruv](https://github.com/vitruv-tools/Vitruv) projects, for DSLs development also the [Vitruv-DSLs](https://github.com/vitruv-tools/Vitruv-DSLs). To get the source code of the Vitruvius framework:
-1. Clone the Vitruvius repository and import projects from it
+Setup the workspace with the code from GitHub, for framework development at least the [Vitruv-Change](https://github.com/vitruv-tools/Vitruv-Change) and the [Vitruv](https://github.com/vitruv-tools/Vitruv) projects, for DSLs development also the [Vitruv-DSLs](https://github.com/vitruv-tools/Vitruv-DSLs). To get the source code of the Vitruv framework:
+1. Clone the Vitruv repository and import projects from it
     * Right click in the Eclipse _Package Explorer_ view: _Import -> Git -> Projects from Git_
     * Import only those projects of the plug-ins that you want to modify or extend
         * You can set the scope of the wizard to the folder "bundles" or one of its subfolders in the "Working Tree" to only obtain relevant import suggestions

@@ -4,6 +4,8 @@ The `VirtualModel` interface representing a V-SUM implements the `ViewProvider` 
 
 Views can be decorated with different traits. They can record changes performed to the models within them using the `ChangeRecordingView` and they can derive changes from changed states of the models performed in external editor using the `ChangeDerivingView`. The latter uses a `StateBasedChangeResolutionStrategy`, which implements a heuristic to derive made changes.
 
+_This documentation needs to be and will be extended in the future._
+
 ## Strategies for State-based Change Resolution
 A state-based change resolution can be used whenever no changes are tracked but need to be derived from the difference between the old and new state of models. Such a strategy resolves state-based changes to fine-grained change sequences. The [default streategy](#the-default-state-based-changeresolution-strategy) uses [EMFCompare](https://www.eclipse.org/emf/compare/) in its standard configuration.
 A custom strategy can be provided by implementing `StateBasedChangeResolutionStrategy` interface.
@@ -12,7 +14,14 @@ A custom strategy can be provided by implementing `StateBasedChangeResolutionStr
 If there is no specific state-based change propagation strategy implemented, the default strategy can be used.
 This strategy uses [EMFCompare](https://www.eclipse.org/emf/compare/) as the baseline algorithm. EMFCompare provides the differences between the two states in an own change format. These changes are replayed on a checkpoint of the old state of the model. The replay is observed by Vitruv change recorders. These change recorders then provide fine-grained change sequences in the Vitruv change format.
 
-_This documentation needs to be and will be extended in the future._
+## Challenges of State-based Change Resolution
+There is a potentially unlimited number of (valid) change sequences that describe the changes between any two states. This means there needs to be work done to determine which is the "right" change sequence, or if there even is such a thing.
+
+Another problem of state-based differences is the loss of information. Since the two states only provide limited insight into the evolution of the model, some information is lost. For example, the order of fine-grained changes is lost.
+Moreover, renaming a model element cannot be differentiated from deleting that element and inserting another one.
+
+This motivates the need for heuristics that solve these problems. Since potential heuristics are dependent on the specific domains, the strategy mechanism is a key feature since it allows metamodel-specific, state-based change propagation.
+
 
 # Projective UML Editor for Java (ProjUmlEd4J)
 

@@ -20,8 +20,6 @@ __NOTOC__
 
 [[The Reactions Language]]
 
-[[The Mappings Language]]
-
 [[Multi-Model-Consistency]]
 
 === Contributing ===

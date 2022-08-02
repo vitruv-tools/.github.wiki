@@ -35,6 +35,19 @@ For debug outputs, we use the Apache Log4j logger. Within a Reactions specificat
 
 The granularity of the debug output can be specified for a logger by calling the `setLevel(Level)` method on it. When using a `ViewBasedVitruvApplicationTest`, the logger is automatically managed. The debug level can be specified by defining the VM argument `vitruv.logLevel`. For example, specifying the parameter `-Dvitruv.logLevel=DEBUG` as a VM argument, the logger will output any logging information that is on debug level or above (warning, error etc.).
 
+## Change Visualization
+
+The `tools.vitruv.testutils.changevisualization` project provided in the Vitruv-Change repository contributes a visualization of changes specified and processed in the Vitruv projects. It provides both a persistable data model as well as a UI to visualize the changes. The UI can be started standalone as a Java application running the `StandaloneChangeVisualization` class. 
+
+### Data model
+The `ChangeVisualizationDataModel` can monitor changes to a `ChangeableModelRepository`, such as a `VirtualModel`. It can, for example, be attached to a `VirtualModel` of test cases. To this end, simply create such a `ChangeableModelRepository` in the test and register it at the `virtualModel` provided in our application test classes before the test starts. The `ChangeableModelRepository` can then save the recorded changes to a file, or a `ChangeVisualizationUI` can be attached and directly shows the changes in a UI.
+
+### UI
+The `ChangeVisuzalizationUI` provides a UI for a `ChangeVisualizationDataModel`. It represents all changes of the underlying data source. It is both possible to let the data model monitor a `ChangeableModelRepository` and see the changes in the UI on-the-fly, or to load a persisted file that was recoreded by a `ChangeVisualizationDataModel` before.
+
+### Functionality
+The change visualization aims to help understand changes, especially when there is a complex sequence of original and consequential changes by consistency preservation. In addition to having a tree-based view on changes, the UI allows to trace IDs across changes, such that objects occurring in multiple changes are easier to identify. An interesting use case for the UI is to debug changes to projects by comparing change sequences before and after applying these changes.
+
 # Technical Hints
 
 ## Running Application Tests

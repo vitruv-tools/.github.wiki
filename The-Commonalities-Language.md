@@ -1,10 +1,10 @@
 # The Commonalities Language
 
-The `Commonalities` language is a domain-specific language (DSL) for defining consistency relations between two or more metamodels. It is based on the idea that a consistency relation between two metamodels exist because they share common concepts they describe in different ways. Thus, in contrast to the [The-Reactions-Language](`Reactions language`), which describes consistency by means of a transformation between two metamodels, the Commonalities language describes consistency by defining the common concepts and how they manifest in the different metamodels. These common concepts are called `commonalities`. For example, for describing consistency between UML and Java classes, the `commonality` of a class with its properties is defined along with how these properties manifest in UML and Java. From such a specification, transformations (in the [The-Reactions-Language](`Reactions language`)) that preserve consistency according to these relations are generated. Multiple commonalities shared by two or more metamodels are encapsulated into a `concept`, such as UML and Java sharing an `ObjectOrientedDesign` concept.
+The `Commonalities` language is a domain-specific language (DSL) for defining consistency relations between two or more metamodels. It is based on the idea that a consistency relation between two metamodels exist because they share common concepts they describe in different ways. Thus, in contrast to the [`Reactions language`](The-Reactions-Language), which describes consistency by means of a transformation between two metamodels, the Commonalities language describes consistency by defining the common concepts and how they manifest in the different metamodels. These common concepts are called `commonalities`. For example, for describing consistency between UML and Java classes, the `commonality` of a class with its properties is defined along with how these properties manifest in UML and Java. From such a specification, transformations (in the [`Reactions language`](The-Reactions-Language)) that preserve consistency according to these relations are generated. Multiple commonalities shared by two or more metamodels are encapsulated into a `concept`, such as UML and Java sharing an `ObjectOrientedDesign` concept.
 
 ## Language Elements
 
-## Concepts
+### Concepts
 
 A `concept` defines what is conceptually shared between two or more metamodels. This can, for example, be the idea of object-oriented design for UML and Java, or the idea of component-based engineering for component models and Java beans. It consists of one or more `commonalities`.
 Technically, a concept can be considered a metamodel with the specific role of not having instances that are used by a developer but only by means of consistency preservation.
@@ -35,14 +35,14 @@ An `operator` defines how a value of commonality is propagated to a participatio
 The syntax of the Commonalities language allows the specification of one commonality per file. It then contains a list of participations and properties. An extract of an exemplary class commonality is given in the following:
 
 ```
-import "http://www.eclipse.org/uml2/5.0.0/UML" as UML
-import "http://www.emftext.org/java" as Java
+import "http://www.eclipse.org/uml2/5.0.0/UML" as uml
+import "http://www.emftext.org/java" as java
 
 concept ObjectOrientedDesign
 
 commonality Class {
 	// UML participation
-	with UML:(Class, single Model, Resource)
+	with uml:(Class, single Model, Resource)
 	whereat {
 		Class in Model,
 		Model in Resource,
@@ -53,7 +53,7 @@ commonality Class {
 	}
 
 	// Java participation
-	with Java:(Class, CompilationUnit, Resource)
+	with java:(Class, CompilationUnit, Resource)
 	whereat {
 		Class in CompilationUnit.classifiers,
 		CompilationUnit in Resource,
@@ -63,19 +63,19 @@ commonality Class {
 
 	// Value property
 	has name {
-		= UML:Class.name
+		= uml:Class.name
 
-		= Java:Class.name
+		= java:Class.name
 		// CompilationUnit name schema: '<dot-separated-namespaces>.<name>.java'
-		-> javaCompilationUnitName(Java:CompilationUnit.name, Java:CompilationUnit)
-		-> Java:Resource.name
+		-> javaCompilationUnitName(java:CompilationUnit.name, java:CompilationUnit)
+		-> java:Resource.name
 	}
 
 	// Reference property
 	has superClass {
-		= umlSingleGeneralization(UML:Class.generalization, "ObjectOrientedDesign")
+		= umlSingleGeneralization(uml:Class.generalization, "ObjectOrientedDesign")
 
-		= javaTypeReferenceOrNull(Java:Class.^extends, "ObjectOrientedDesign")
+		= javaTypeReferenceOrNull(java:Class.^extends, "ObjectOrientedDesign")
 	}
 }
 ```

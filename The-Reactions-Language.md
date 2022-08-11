@@ -44,10 +44,10 @@ An example showing the creation of a Java class in reaction to the creation of a
 
 ```
 reaction CreatedUmlClass {
-	after root created and inserted uml::Class
+	after element uml::Class created and inserted as root
 	call {
 		val umlClass = newValue
-		createJavaClass(umlClass);
+		createJavaClass(umlClass)
 	}
 }
 
@@ -56,7 +56,7 @@ routine createJavaClass(uml:Class umlClass) {
 		val javaPackage = retrieve java::Package corresponding to umlClass.package
 	}
 	create {
-		val javaClass = create java.Class
+		val javaClass = create java::Class
 	}
 	update {
 		addCorrespondenceBetween(javaClass, umlClass)

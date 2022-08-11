@@ -20,6 +20,8 @@ __NOTOC__
 
 [[The Reactions Language]]
 
+[[The Commonalities Language]]
+
 [[Multi-Model-Consistency]]
 
 === Contributing ===

@@ -16,50 +16,52 @@ Several reactions can be specified for the same change without excluding each ot
 
 ### Routines
 
-A routine specifies how some kind of consistency relation between instances of two metamodels can be restored after a change. It consists of a `match` and an `action`.
+A routine specifies how some kind of consistency relation between instances of two metamodels can be restored after a change. It consists of a `match`, a `create` and an `update`.
 
-The matcher specifies preconditions on the state of the models to execute the action. For instance, if a UML class is created and a corresponding Java class shall be created, the Java package corresponding to the UML package of the UML class has to be retrieved to place the created Java class in. If it does not exist, the action cannot be executed. Most of the matcher statements are based on retrieving elements from the models which can be also used in the action afterwards. For example, the Java package corresponding to the UML package can be accessed for placing the Java class in within the action.
+The matcher specifies preconditions on the state of the models to execute the update. For instance, if a UML class is created and a corresponding Java class shall be created, the Java package corresponding to the UML package of the UML class has to be retrieved to place the created Java class in. If it does not exist, the update cannot be executed. Most of the matcher statements are based on retrieving elements from the models which can be also used in the update afterwards. For example, the Java package corresponding to the UML package can be accessed for placing the Java class in within the update.
 
-The action specifies which changes have to be performed in another model to restore consistency. Several operations are available, especially creating, updating and deleting elements, adding and removing correspondences and calling other routines. The actions should be executed completely or not at all to avoid resulting in inconsistent intermediate states. To achieve this, all preconditions for executing the action should be specified in the matcher.
+The create specifies which elements shall be created within this routine. It defines the element type to create and the variable name it should be assigned to.
+
+The update specifies which changes have to be performed in another model to restore consistency. It is realized as a code block which provides access to an API with several operations for deleting elements, adding and removing correspondences and calling other routines. An update should be executed completely or not at all to avoid resulting in inconsistent intermediate states. To achieve this, all preconditions for executing the update should be specified in the matcher.
 
 
 ## Correspondences
 
 Consistency between two models is based on relations between elements of these models. For example, a UML class diagram and Java code can be considered consistent if they contain the same classes, having the same names, attributes, operations, associations and so on. Consequently, a class in the UML diagram has a corresponding class in Java code. Therefore, a correspondence model is used, which contains links between model elements that describe the same concept. A single correspondence consists of two model elements that describe the same concept, for example, a UML class and a Java class.
 
-The correspondence model can be queried and modified by reactions. The matcher of a routine provides constructs for retrieving elements from the correspondence model, for example, the Java class corresponding to a UML class. In the action, correspondences can be added or removed between two objects,
+The correspondence model can be queried and modified by reactions. The matcher of a routine provides constructs for retrieving elements from the correspondence model, for example, the Java class corresponding to a UML class. In the update, correspondences can be added or removed between two objects.
 
 Correspondences can also be defined for metaclasses rather than model elements. This can be useful, if elements are needed once per application (singletons). For example, having a Java project, only one corresponding UML model may has to exist. This can be stored in a correspondence to a metaclass of the Java metamodel, e.g. a Package.
-Adding such a correspondence within a Reaction can look as follows:
-`add correspondence between ContainersPackage.Literals.Package and umlModel`
+Adding such a correspondence within a reaction can look as follows:
+`addCorrespondenceBetween(ContainersPackage.Literals.Package, umlModel)`
 whereas `ContainersPackage.Literals.Package` is the Package-EClass of the Java metamodel and `umlModel` is a reference to the uml model element.
 
 ## Syntax
 
-The syntax of the reactions language is aligned with mainstream programming languages using curly braces for blocks and common syntax for variable declarations. Keywords in the reactinos language do not necessarily consist of a single word but are often sequences of words to increase the readability.
+The syntax of the Reactions language is aligned with mainstream programming languages using curly braces for blocks and common syntax for variable declarations. Keywords in the reactinos language do not necessarily consist of a single word but are often sequences of words to increase the readability.
 
-An example showing the creation of a Java class in reaction to the creation of a UML class is shown in the following. Fictive UML and Java metaclasses are used and accessed via `uml.*` and `java.*`
+An example showing the creation of a Java class in reaction to the creation of a UML class is shown in the following. Fictive UML and Java metaclasses are used and accessed via `uml::*` and `java::*`
 
 ```
 reaction CreatedUmlClass {
-	after root created and inserted uml.Class
+	after root created and inserted uml::Class
 	call {
-		val umlClass = change.newValue
+		val umlClass = newValue
 		createJavaClass(umlClass);
 	}
 }
 
-routine createJavaClass(uml.Class umlClass) {
+routine createJavaClass(uml:Class umlClass) {
 	match {
-		val javaPackage = retrieve java.Package corresponding to umlClass.package
+		val javaPackage = retrieve java::Package corresponding to umlClass.package
 	}
-	action {
-		val javaClass = create java.Class corresponding to umlClass and initialize {
-			javaClass.name = umlClass.name
-		}
-		update javaPackage {
-			javaPackage.classes += javaClass
-		}
+	create {
+		val javaClass = create java.Class
+	}
+	update {
+		addCorrespondenceBetween(javaClass, umlClass)
+		javaClass.name = umlClass.name
+		javaPackage.classes += javaClass
 	}
 }
 ```
@@ -88,28 +90,55 @@ Matches are used to identify, if a consistency relation exists for the given ele
 The reactions language uses keywords defined in the Xtend language and additionally the following:
 * `reaction`
 * `routine`
+* `as`
+* `using`
+* `qualified`
+* `name`
+* `reactions:`
+* `in`
+* `to`
+* `changes`
+* `execute`
+* `actions`
+* `routines`
 * `and`
-* `create`
-* `delete`
-* `update`
+* `call`
 * `after`
+* `element`
+* `attribute`
 * `with`
-* `plain`
+* `inserted`
+* `removed`
+* `replaced`
+* `anychange`
+* `created`
+* `deleted`
+* `root`
+* `from`
+* `at`
+* `require`
+* `absence`
+* `of`
+* `corresponding`
+* `tagged`
 * `retrieve`
 * `optional`
-* `action`
-* `execute`
-* `call`
-
-**Warning: This list is incomplete**
+* `many`
+* `val`
+* `check`
+* `asserted`
+* `create`
+* `new`
+* `update`
+* `plain`
 
 ### Writing code
 
-The reactions language uses several Xtend code blocks for defining the logic of a consistency specification. In these code blocks, ordinary Xtend code can be written. Nevertheless, the usable identifiers are restricted because keywords of the reactions language cannot be used as identifiers anymore. A list of keywords can be found [here](#keywords) and especially comprises words like `optional`, `action`, `create` and `delete`.
+The Reactions language uses several Xtend code blocks for defining the logic of a consistency specification. In these code blocks, ordinary Xtend code can be written. Nevertheless, the usable identifiers are restricted because keywords of the Reactions language cannot be used as identifiers anymore. A list of keywords can be found [here](#keywords) and especially comprises words like `optional`, `update`, and `create`.
 
-**Important:** Keywords can be escaped using the ^ character, e.g. `EcoreUtil.^create(...)`.
+**Important:** Keywords can be escaped using the `^` character, e.g. `EcoreUtil.^create(...)`.
 
 
 ## Writing an application
 
-To use the Reactions language for writing an application, you have to start an Eclipse in which the Reactions language is installed, for example, an inner Eclipse from the Eclipse with your Vitruv workspace. Then, you have to create an Eclipse Plug-in project for the application. Within this project, you create a file with the extension `.reactions`. This file automatically opens with the reactions language editor. If it does not, the reactions language is not correctly installed in your Eclipse. After writing reactions in this document, code is automatically generated into the `src-gen` folder whenever the project is built. In the `mir.reactions` subfolder, an `AbstractChangePropagationSpecification*` class is created. You should extend this class with an empty, concrete class in a package that is exported by your Plug-in and can then be used in a V-SUM to keep models consistent.
+To use the Reactions language for writing an application, you have to start an Eclipse in which the Reactions language is installed, for example, an inner Eclipse from the Eclipse with your Vitruv workspace. Then, you have to create an Eclipse Plug-in project for the application. Within this project, you create a file with the extension `.reactions`. This file automatically opens with the Reactions language editor. If it does not, the Reactions language is not correctly installed in your Eclipse. After writing reactions in this document, code is automatically generated into the `src-gen` folder whenever the project is built. In each of the `mir.reactions.*` subfolders, an `*ChangePropagationSpecification*` class is created. If you define multiple reactions segments, one such folder with a `ChangePropagationSpecification` is generated for each of them. You may define a further reactions file that imports all the others, such that you can use the combined `ChangePropagationSpecification` generated from this reactions file. You should extend this class with an empty, concrete class in a package that is exported by your Plug-in and can then be used in a V-SUM to keep models consistent.

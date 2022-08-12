@@ -33,6 +33,5 @@ __NOTOC__
 [[Build and Continuous Integration|Build / Continuous Integration]]
 
 === Miscellaneous ===
-[[Design Decisions]]
 
 [[Miscellaneous]]

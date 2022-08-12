@@ -43,4 +43,4 @@ We use GitHub Actions for performing continuous integration and deployment after
 
 Please check that your contributions successfully compile with those workflows. Every pull request will be compiled and tested automatically as a preliminary for merging it. You can execute the tests of dependent projects against your local modifications of projects you depend on (such as executing the applications after changes to the framework) by calling Maven with arguments that set the path to the according projects relative to the root of your file system. The arguments for the different proejcts are `-Dvitruv.change.path`, `-Dvitruv.framework.path` and `-Dvitruv.dsls.path`. Note that you have to package the local dependency (i.e. the change repository, the framework repository etc.) first, e.g. using `mvn package`.
 
-Note that we do not use Travis CI anymore.
+_Note that we do not use Travis CI anymore._

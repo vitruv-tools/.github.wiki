@@ -1,6 +1,6 @@
 # Welcome to the Vitruv Wiki
 
-Vitruv is developed by members of the [Depdability of Software-intensive Systems group (DSiS)](https://dsis.kastel.kit.edu) at the Karlsruhe Institute of Technology (KIT).
+Vitruv is developed by members of the [Dependability of Software-intensive Systems group (DSiS)](https://dsis.kastel.kit.edu) at the Karlsruhe Institute of Technology (KIT).
 
 For more information, take a look into this Wiki or contact us via [vitruvius-dev@ira.uka.de](mailto:vitruvius-dev@ira.uka.de).
 

@@ -28,7 +28,7 @@ This motivates the need for heuristics that solve these problems. Since potentia
 The Projective UML Editor for Java (ProjUmlEd4J) is a Sirius-based editor that display ordinary Java code as a UML model. It does not require an explicit UML model as it extracts all necessary information from the Java code and adds additional information, like multiplicities of associations, as annotations to the code. Therefore, this UML editor is only a projection from the Java code, resulting in an always consistent representation of UML class diagram and Java code.
 
 ## Setup Development/Usage Environment
-The source code and further information on the development can be found in the [GitHub-Repository for Vitruv-Views](https://github.com/vitruv-tools/Vitruv-Views).
+The source code and further information on the development can be found in the [GitHub-Repository for Vitruv-Projective-UML-Editor](https://github.com/vitruv-tools/Vitruv-Projective-UML-Editor).
 
 ## Using the editor
 Assuming you have installed the editor in your Eclipse, you simply need to do the following:

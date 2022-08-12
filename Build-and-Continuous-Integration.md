@@ -1,6 +1,6 @@
 Our build and continuous integration / deployment is based on Maven Tycho and GitHub Actions.
 
-Maven (Tycho) is used to build the projects, perform tests, package plugins to features and create an update site for them. GitHub Actions are used for performing continuous integration and deployment by automatically executing the Maven build after pushing changes to the GitHub repository (pull requests, `master` changes and release tags) and deploys the new artifacts to our nightly or release (in case of a release tag) update site.
+Maven (Tycho) is used to build the projects, perform tests, package plugins to features and create an update site for them. GitHub Actions are used for performing continuous integration and deployment by automatically executing the Maven build after pushing changes to the GitHub repository (pull requests, `main` changes and release tags) and deploys the new artifacts to our nightly or release (in case of a release tag) update site.
 
 ## Maven Tycho 
 

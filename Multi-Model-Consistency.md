@@ -635,7 +635,7 @@ Either way, since the Vitruv framework does not perform this kind of change cons
 ## Demo Implementation
 
 A demo implementation of the concepts that we explained here can be found in the 
-	[Vitruv-Applications-ComponentBasedSystems](https://github.com/vitruv-tools/Vitruv-Applications-ComponentBasedSystems) repository.
+	[Vitruv-CaseStudies](https://github.com/vitruv-tools/Vitruv-CaseStudies) repository.
 The following projects implement transformations using the Existence Check and Validity Check patterns:
 - tools.vitruv.applications.pcmumlclass (PCM Repository <-> UML class diagram)
 - tools.vitruv.applications.umljava (UML class diagram <-> Java)

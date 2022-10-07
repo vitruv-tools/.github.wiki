@@ -19,11 +19,11 @@ Berlin Heidelberg, 2010, pp. 206–219</ref>, but does not use a monolithic sing
 existing metamodels are combined in a non-invasive way to serve as a modular underlying model.
 
 ### View-Centric
-Our approach provides exible views conforming to well-defined view types that may combine elements of different metamodels. The flexible view definition
-specifies which elements (selection) of which metamodel types (structure) are displayed. It may also restrict the set of operations that are permitted on the displayed elements. For the individual views conforming to a specific view type, the origin of the elements is transparent. View types that combine or omit elements and trivial view types that display every element unchanged cannot be distinguished. This is possible, because all access to system elements has to occur through views conforming to view types.
+Our approach provides flexible views conforming to well-defined view types that may combine elements of different metamodels. The flexible view definition
+specifies which elements (selection) of which metamodel types (structure) are displayed. It may also restrict the set of operations that are permitted on the displayed elements. For the individual views conforming to a specific view type, the origin of the elements is transparent. View types that combine or omit elements and trivial view types that display every element unchanged cannot be distinguished. This is possible because all access to system elements has to occur through views conforming to view types.
 
 ### Controlled Complexity
-All views have to report atomic modifications of the elements that they are displaying. Based on this information, internal model instances of the involved metamodels are synchronized. These internal models cannot be directly accessed from outside. This allows us to control the complexity of synchronizations through the provided view types. For example, effects of operations that are not permitted do not need to be considered for synchronization.
+All views have to report atomic modifications of the elements that they are displaying. Based on this information, internal model instances of the involved metamodels are synchronized. These internal models cannot be directly accessed from outside. This allows us to control the complexity of synchronizations through the provided view types. For example, the effects of operations that are not permitted do not need to be considered for synchronization.
 
 ### Abstract Consistency
 It is possible to define declarative correspondence and consistency rules for all pairs of metamodels with elements representing the same entities. If a view reports modifications, synchronization transformations that are generated from these definitions and modification response actions are executed.
@@ -34,4 +34,4 @@ If elements of different metamodels shall be displayed as a single element in a 
 
 ## Vitruv for PCM and Java Code
 We implemented an approach that uses Vitruv to keep Java Source Code and PCM instances consistent during the development of a software system.
-Screencasts can be found under https://sdqweb.ipd.kit.edu/vitruvius/VitruviusScreencasts.
+Screencasts can be found at https://sdqweb.ipd.kit.edu/vitruvius/VitruviusScreencasts.

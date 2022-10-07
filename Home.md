@@ -16,7 +16,7 @@ Atkinson et al. <ref>Colin Atkinson, Dietmar Stoll, and Philipp Bostan.
 Approaches to Software Engineering._ Vol. 69. Communications
 in Computer and Information Science. Springer
 Berlin Heidelberg, 2010, pp. 206–219</ref>, but does not use a monolithic single underlying metamodel (SUM). Instead,
-legacy metamodels are combined in a non-invasive way to serve as a modular underlying model.
+existing metamodels are combined in a non-invasive way to serve as a modular underlying model.
 
 ### View-Centric
 Our approach provides exible views conforming to well-defined view types that may combine elements of different metamodels. The flexible view definition

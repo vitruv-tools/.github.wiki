@@ -4,6 +4,7 @@ The most general steps to setup Vitruv for developing or using it are as follows
 1. Install Xtext from the Eclipse Marketplace.
 1. Install features required for your use case from the [Vitruv nightly update site](https://vitruv.tools/updatesite/nightly/aggregated)
 1. If you want to develop for Vitruv, import only projects of plug-ins that you want to modify from the [Vitruv GitHub repositories](https://github.com/vitruv-tools). Otherwise, create or import the projects you want to develop using Vitruv.
+1. Make sure that Eclipse is configured to use a Java JDK instead of Java JRE.
 
 To get an overview of the repositories, their intents and dependencies, take a look at the [organization readme](https://github.com/vitruv-tools).
 

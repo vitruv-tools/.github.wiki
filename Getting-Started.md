@@ -3,7 +3,6 @@ The most general steps to setup Vitruv for developing or using it are as follows
 1. Download an [Eclipse 2022-12](https://www.eclipse.org/downloads/packages/release/2022-12/r/eclipse-modeling-tools) release (preferably the _Modeling Tools_).
 1. Install Xtext from the Eclipse Marketplace.
 1. Install features required for your use case from the [Vitruv nightly update site](https://vitruv.tools/updatesite/nightly/aggregated).
-1. _[Temporary necessary]_ Install JUnit dependencies: JUnit Jupiter API (`org.junit.jupiter.api`), JUnit Jupiter Params (`org.junit.jupiter.api.params`), and JUnit Platform Commons (`org.junit.platform.commons`) from the [Eclipse update site](https://download.eclipse.org/tools/orbit/downloads/2022-12).
 1. If you want to develop for Vitruv, import only projects of plug-ins that you want to modify from the [Vitruv GitHub repositories](https://github.com/vitruv-tools). Otherwise, create or import the projects you want to develop using Vitruv.
 1. Make sure that Eclipse is configured to use a Java JDK instead of Java JRE.
 

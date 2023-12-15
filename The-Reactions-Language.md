@@ -138,6 +138,8 @@ The Reactions language uses several Xtend code blocks for defining the logic of 
 
 **Important:** Keywords can be escaped using the `^` character, e.g. `EcoreUtil.^create(...)`.
 
+### Modifying Reactions Language
+In order to modify the Reactions language you have to modify the xtext file. To be able to use the changed language you first have to `generate` it with the workflow in the `workflow` folder and load the plug-in into an inner eclipse instance.
 
 ## Writing an application
 

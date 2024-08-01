@@ -1,8 +1,10 @@
 # Vitruv in a Nutshell
+
 The most general steps to setup Vitruv for developing or using it are as follows. For detailed instructions, please read the information in the sections below.
+
 1. Download an [Eclipse 2022-12](https://www.eclipse.org/downloads/packages/release/2022-12/r/eclipse-modeling-tools) release (preferably the _Modeling Tools_).
 1. Install Xtext from the Eclipse Marketplace.
-1. Install features required for your use case from the [Vitruv nightly update site](https://vitruv.tools/updatesite/nightly/aggregated).
+1. Install features required for your use case from the [Vitruv nightly update site](https://vitruv-tools.github.io/updatesite/nightly/aggregated).
 1. If you want to develop for Vitruv, import only projects of plug-ins that you want to modify from the [Vitruv GitHub repositories](https://github.com/vitruv-tools). Otherwise, create or import the projects you want to develop using Vitruv.
 1. Make sure that Eclipse is configured to use a Java JDK instead of Java JRE.
 
@@ -11,22 +13,24 @@ To get an overview of the repositories, their intents and dependencies, take a l
 # Environment Setup
 
 In either way you want to use Vitruv (be it for developing Vitruv or for using it), you first need to install a current Eclipse.
-So download and run a current release of _Eclipse_, preferably the [Eclipse Modeling Tools](https://www.eclipse.org/downloads/packages/release/2021-12/r/eclipse-modeling-tools). Then, install Xtext from the Eclipse Marketplace.
+So download and run the 2022-12 release of _Eclipse_, preferably the [Eclipse Modeling Tools](https://www.eclipse.org/downloads/packages/release/2022-12/r/eclipse-modeling-tools). Then, install Xtext from the Eclipse Marketplace.
 
-You should then install the required features from our [nightly update site](https://vitruv.tools/updatesite/nightly/aggregated) and import those plug-ins you potentially want to add or modify (in case you want to develop Vitruv and not only use it) into your workspace.
+You should then install the required features from our [nightly update site](https://vitruv-tools.github.io/updatesite/nightly/aggregated) and import those plug-ins you potentially want to add or modify (in case you want to develop Vitruv and not only use it) into your workspace.
 
 ## General Setup for Developing and/or Using Vitruv
 
 * Install the required features from our (nightly) update site:
-    1. Open your Eclipse and go to _Help -> Install new software_ and search for our nightly update site: https://vitruv.tools/updatesite/nightly/aggregated
+    1. Open your Eclipse and go to _Help -> Install new software_ and search for our nightly update site: https://vitruv-tools.github.io/updatesite/nightly/aggregated
     1. Select the features you need, e.g., only the framework, the consistency specification DSLs or even certain domains or applications that have been developed for Vitruv
     1. For further information on the features you may need, see [Selecting Required Plug-ins](#selecting-required-plug-ins) 
     1. You do not need to install any additional dependencies when installing Vitruv from our updatesite. All required tools and metamodels for the domains and applications are installed automatically.
 
 ### Developing Vitruv
+
 In case you want to develop Vitruv, clone the GitHub repository and import _only the projects of the plug-ins that you want to modify or extend_, see [Workspace Setup](#workspace-setup). (If an Eclipse plug-in is installed / added to the target platform _and_ opened as a project in the workspace, Eclipse automatically replaces the installed version with the workspace version.) Be aware that code needs to be generated for several of the projects, which can most easily be achieved by performing a Maven build as explained in [Workspace Setup](#workspace-setup).
 
 ### Using Vitruv
+
 In case you only want to use Vitruv, you can develop your projects with Vitruv, e.g., using the Vitruv wizard that is available via an icon in the toolbar.
 
 ## Manual Setup
@@ -69,7 +73,7 @@ Setup the workspace with the code from GitHub, for framework development at leas
 1. In case there are still build failures within Eclipse, refresh the projects (select and press F5) and potentially clean them (_Project_ -> _Clean_) and build them anew. In some cases, it may be necessary to delete all errors in the errors view by hand. For further information on potential problems, see [Fixing Common IDE Failures](#fixing-common-ide-failures).
 
 ## Workspace Configuration
-Ensure that your workspace is configured properly for Vitruv. If it is not, you will usually face compile errors. A proper configuration especially concerns the workspace encoding, which must be set to `UTF-8` (especially important for windows users), and a proper Java compiler compliance level, which should be set to 11.
+Ensure that your workspace is configured properly for Vitruv. If it is not, you will usually face compile errors. A proper configuration especially concerns the workspace encoding, which must be set to `UTF-8` (especially important for windows users), and a proper Java compiler compliance level, which should be set to 17.
 
 ### Encoding
 * Open the preferences window: _Window -> Preferences_
@@ -77,7 +81,7 @@ Ensure that your workspace is configured properly for Vitruv. If it is not, you 
 
 ### Compliance level
 * Open the preferences window: _Window -> Preferences_
-* Open the page _Java -> Compiler_ and select _11_ in the dropdown menu for the _Compiler compliance level_
+* Open the page _Java -> Compiler_ and select _17_ in the dropdown menu for the _Compiler compliance level_
 
 # Miscellaneous
 

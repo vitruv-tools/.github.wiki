@@ -4,7 +4,7 @@ Maven is used to build the projects, perform tests, create the packages and publ
 
 ## Maven Setup
 
-The Vitruv projects use a shared [parent POM](https://github.com/vitruv-tools/Maven-Build-Parent), in which the build process, including the used plugins, is defined. The (shared) dependencies of the modules inside a project are defined in the project's POM, while the used plugins are enabled for individual modules. A detailed description of the provided plugins, as well as their usage and the expected project structure can be found in the [readme](https://github.com/vitruv-tools/Maven-Build-Parent) of the Maven build parent POM.
+The Vitruv projects use a shared [parent POM](https://github.com/vitruv-tools/Maven-Build-Parent), in which the build process, including the used plugins, is defined. The (shared) dependencies of the modules inside a project are defined in the project's POM, while the used plugins are enabled for individual modules. A detailed description of the provided plugins, as well as their usage and the expected project structure can be found in the [readme](https://github.com/vitruv-tools/Maven-Build-Parent) of the build parent POM. There is also a [template project](https://github.com/vitruv-tools/EMF-Template), showcasing and explaining the use of the build parent POM.
 
 ## Eclipse Modelling Framework (EMF)
 

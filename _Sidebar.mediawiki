@@ -32,6 +32,12 @@ __NOTOC__
 
 [[Build and Continuous Integration|Build / Continuous Integration]]
 
+=== Working with Legacy Eclipse Projects ===
+
+[[Getting Started (Eclipse Projects)]]
+
+[[Build and Continuous Integration (Eclipse Projects)]]
+
 === Miscellaneous ===
 
 [[Miscellaneous]]

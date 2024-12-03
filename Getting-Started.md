@@ -1,6 +1,5 @@
 Vitruv is developed as a set of Maven packages, which can easily be included in Maven projects.
-Currently, snapshot packages are published on [OSSRH](https://oss.sonatype.org/#nexus-search;gav~tools.vitruv~~~~).
-In the future, release packages will also be published to Maven central.
+Releases are published on [Maven Central](https://central.sonatype.com/namespace/tools.vitruv), while nightly snapshot builds are published on [OSSRH](https://oss.sonatype.org/#nexus-search;gav~tools.vitruv~~~~).
 
 ## Using Vitruvius
 

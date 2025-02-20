@@ -20,6 +20,7 @@ To create a release for one of the projects, execute the following steps:
     - creates a commit with the release version for the artifacts titled, e.g., `[Release] Version 3.1.7`
     - creates a commit with the new snapshot version for the artifacts titled, e.g., `[Release] Update version to 3.2.0-SNAPSHOT`
     - usage: `.github/prepare-release <release-version> <snapshot-version>`, e.g., `.github/prepare-release 3.1.7 3.2.0`
+    - *note:* the `prepare-release` script automatically sets the version of the Vitruvius dependencies to the same (release/snapshot) version as the version of the project in which it is executed
 1. push the created branch and create a PR on the `main` branch
 1. create a new GitHub release with the following settings
     - tag: `v<release-version`, e.g., `v3.1.7`

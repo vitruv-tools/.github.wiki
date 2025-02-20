@@ -10,7 +10,7 @@ The Vitruv projects use a shared [parent POM](https://github.com/vitruv-tools/Ma
 
 To check whether changes in one module break the build/tests of a dependent module, it is advisable to build the projects locally before opening a PR with the changes.
 To do so, build the changed module using `./mvnw clean install`, which places the built JAR in the local Maven repository.
-After building the changed module, update the version of the respective dependency in the dependent module.
+After building the changed module, update the version of the respective dependency in the dependent module, if necessary.
 For Vitruvius, the version is usually encoded in a Maven property called `vitruv-change.version` or `vitruv.version`.
 Finally, build the dependent module using, e.g., `./mvnw clean verify`.
 
@@ -19,7 +19,7 @@ Finally, build the dependent module using, e.g., `./mvnw clean verify`.
 Example:
 - Make changes to a module in the Vitruv-Change repository, which has the version (defined in the project POM) `3.2.0-SNAPSHOT`
 - Build the repository using `./mvnw clean install`
-- Update the version of all Vitruv-Change modules in the repositories Vitruv-DSLs and Vitruv by setting `vitruv-change.version` to `3.2.0-SNAPSHOT` in the project POMs
+- Update the version of all Vitruv-Change modules in the repositories Vitruv-DSLs and Vitruv by setting `vitruv-change.version` to `3.2.0-SNAPSHOT` in the project POMs *(usually not necessary)*
 - Build the repositories Vitruv-DSLs and Vitruv using `./mvnw clean verify` in both repositories
 
 ## Eclipse Modelling Framework (EMF)

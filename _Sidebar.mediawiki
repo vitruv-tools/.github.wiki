@@ -24,6 +24,12 @@ __NOTOC__
 
 [[Multi-Model-Consistency]]
 
+=== [[Client-Server]] ===
+
+[[REST API]]
+
+[[Setting up Client and Server]]
+
 === Contributing ===
 
 [[Development]]

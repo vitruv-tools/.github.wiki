@@ -7,7 +7,7 @@ Views can be decorated with different traits. They can record changes performed 
 _This documentation needs to be and will be extended in the future._
 
 ## Strategies for State-based Change Resolution
-A state-based change resolution can be used whenever no changes are tracked but need to be derived from the difference between the old and new state of models. Such a strategy resolves state-based changes to fine-grained change sequences. The [default streategy](#the-default-state-based-changeresolution-strategy) uses [EMFCompare](https://www.eclipse.org/emf/compare/) in its standard configuration.
+A state-based change resolution can be used whenever no changes are tracked but need to be derived from the difference between the old and new state of models. Such a strategy resolves state-based changes to fine-grained change sequences. The [default streategy](#the-default-state-based-change-resolution-strategy) uses [EMFCompare](https://www.eclipse.org/emf/compare/) in its standard configuration.
 A custom strategy can be provided by implementing `StateBasedChangeResolutionStrategy` interface.
 
 ## The Default State-based Change Resolution Strategy

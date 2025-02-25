@@ -1,8 +1,21 @@
 # Vitruvius Client-Server REST API
 
-Table with:
-- Resources (Calls)
-- Endpoint per Resource
+Vitruvius provides client and server components that allow a client to work with views of a V-SUM on a remote server.
+Clients and servers communicate as specified by this REST API over HTTP.
+
+The following table gives an overview over the specified requests:
+
+| Request | Method | Endpoint |
+|-|-|-|
+| [Check Connection Status](#connection-status) | `GET` | `/health` |
+| [List View Types](#view-types)| `GET` | `/vsum/view/types` |
+| [Get View Type Selectors](#view-type-selectors) | `GET` | `/vsum/view/selectors` |
+| [Open a View](#open-new-view) | `POST` | `/vsum/view` |
+| [Apply Changes to a View](#apply-changes-to-a-view)| `GET` | `/vsum/view` |
+| [Check if View is Outdated](#outdated-views) | `GET` | `/vsum/view/outdated` |
+| [Update View](#update-an-existing-view) | `PATCH` | `/vsum/view` |
+| [Check if View is Closed](#closed-views) | `GET` | `/vsum/view/closed` |
+| [Close View](#close-view) | `DELETE` | `/vsum/view` |
 
 Upon success, the HTTP status code of each request is `HTTP 200`.
 
@@ -103,11 +116,130 @@ Opens a new view on the V-SUM.
 
 #### Request Body
 
-- `toSelect`: `array[string]`,
+- `toSelect`: `array[string]`.
+  Each string in `toSelect` corresponds to the UUID of a selected model element.
+  These UUIDs have been previously returned by an [View Type Selector request.](#view-type-selectors)
+
+### Response
+
+- Content-Type: `Application-JSON`
+- View-UUID: `UUID`
+  View-UUID allows the client to refer to the opened view for future requests.
+
+#### Content
+
+A JSON `ResourceSet`. The resource set contains a serialization of all model elements that appear in the newly opened view.
+
+#### Errors
+
+| Status | Reason                                                    |
+| ------ | --------------------------------------------------------- |
+| 404    | No selector with the UUID `Selector-UUID` exists. |
+| 500    | Any other error occurred while opening the view.|
 
 ## Close View
 
+Closes an existing view on the V-SUM.
+
+### Request
+
+- Method: `DELETE`
+- Endpoint: `/vsum/view`
+
+#### Request Headers
+
+| Name        | Type | Description                                                                                   |
+| ----------- | -----| --------------------------------------------------------------------------------------------- |
+| `View-UUID` | UUID | `View-UUID` corresponds to the UUID of a view previously that was opened [in a previous request.](#open-new-view)|
+
+#### Request Body
+
+Empty.
+
+### Response
+
+Headers: None.
+
+##### Content
+
+Empty.
+
+| Status | Reason                                                    |
+| ------ | --------------------------------------------------------- |
+| 404    | No view with the UUID `View-UUID` is currently open. |
+| 500    | Any other error occurred while closing the view.|
+
+
 ## Apply Changes to a View
+
+Applies a `VitruviusChange` to an open view and propagates them to the underlying V-SUM, while maintaining its consistency.
+
+### Request
+
+- Method: `PATCH`
+- Endpoint: `/vsum/view`
+
+#### Request Headers
+
+| Name        | Type | Description                                                                                   |
+| ----------- | -----| --------------------------------------------------------------------------------------------- |
+| `View-UUID` | UUID | `View-UUID` corresponds to one of the UUIDs returned by an [Open New View](#open-new-view) request. |
+
+#### Request Body
+
+- `change`: `object`.
+  `change` is the JSON serialization of a `VitruviusChange` object.
+
+### Response
+
+- Headers: None.
+- Content: None.
+
+#### Error Codes
+
+| Status | Reason                                                    |
+| ------ | --------------------------------------------------------- |
+| 404    | No view with the UUID `View-UUID` is currently open. |
+| 409    | The change propagation failed for some reason. |
+
+### Note
+
+Clients need to check for subsequent changes to the view manually, and update the view manually, too, by making [Outdated View](#outdated-views) and [Update View](#update-an-existing-view) requests.
+
+## Update an Existing View
+
+Retrieves the current state (model elements, attributes and references) of a view that has already been opened.
+
+### Request
+
+- Method: `GET`
+- Endpoint: `/vsum/view`
+
+#### Request Headers
+
+| Name        | Type | Description                                                                                   |
+| ----------- | -----| --------------------------------------------------------------------------------------------- |
+| `View-UUID` | UUID | `View-UUID` corresponds to the UUID of a view previously that was opened [in a previous request.](#open-new-view)|
+
+#### Request Body
+
+Empty.
+
+### Response
+
+- Content-Type: `Application-JSON`
+
+#### Content
+
+A JSON `ResourceSet`. The resource set contains a serialization of all model elements that appear in the view.
+
+#### Errors
+
+| Status | Reason                                                    |
+| ------ | --------------------------------------------------------- |
+| 404    | No view with the UUID `View-UUID` exists. |
+| 500    | Any other error occurred while opening the view.|
+
 
 ## View Types
 

@@ -24,7 +24,7 @@ __NOTOC__
 
 [[Multi-Model-Consistency]]
 
-=== [[Client-Server]] ===
+=== Client-Server ===
 
 [[REST API]]
 

@@ -11,13 +11,14 @@ The following table gives an overview over the specified requests:
 | [List View Types](#view-types)| `GET` | `/vsum/view/types` |
 | [Get View Type Selectors](#view-type-selectors) | `GET` | `/vsum/view/selectors` |
 | [Open a View](#open-new-view) | `POST` | `/vsum/view` |
-| [Apply Changes to a View](#apply-changes-to-a-view)| `GET` | `/vsum/view` |
 | [Check if View is Outdated](#outdated-views) | `GET` | `/vsum/view/outdated` |
-| [Update View](#update-an-existing-view) | `PATCH` | `/vsum/view` |
-| [Check if View is Closed](#closed-views) | `GET` | `/vsum/view/closed` |
+| [Update View](#update-an-existing-view) | `GET` | `/vsum/view` |
+| [Apply Changes to a View](#apply-changes-to-a-view)| `PATCH` | `/vsum/view` |
 | [Close View](#close-view) | `DELETE` | `/vsum/view` |
+| [Check if View is Closed](#closed-views) | `GET` | `/vsum/view/closed` |
 
 Upon success, the HTTP status code of each request is `HTTP 200`.
+
 
 ## Connection Status
 
@@ -25,7 +26,7 @@ Checks if the Vitruvius Server is up and running.
 
 ### Request
 
-- Method: `POST`
+- Method: `GET`
 - Endpoint: `/health`
 
 #### Request Headers
@@ -42,62 +43,76 @@ None.
 
 A text string with the content `Vitruvius server up and running!`.
 
-## Closed Views
 
-Checks if the given view has been closed.
+## View Types
+
+Retrieves all view types of the V-SUM.
 
 ### Request
 
 - Method: `GET`
-- Endpoint: `/vsum/view/closed`
+- Endpoint: `/vsum/view/types`
+
+#### Request Headers
+
+None.
+
+### Response
+
+#### Headers
+
+- Content-Type: `Application-JSON`
+
+#### Content
+
+A JSON `array[string]`. Each array element is an UUID (Universally-Unique IDentifier, see the [RFC 4122 standard](https://datatracker.ietf.org/doc/html/rfc4122)) that corresponds to a view type of the V-SUM.
+
+Example:
+
+```json
+{
+    [
+        "de8a75f9-b440-418a-ba99-1c3d266d9797",
+        "cc4b01af-babe-4d3d-a6a6-3a47fba5671c",
+        "1427d129-f3cd-4b88-9d5a-724bb11ac6ee",
+        "a9526d6f-723c-4693-8437-5d93e54c4bff"
+    ]
+}
+```
+
+
+## View Type Selectors
+
+Retrieves all selectors of a view type.
+
+### Request
+
+- Method: `GET`
+- Endpoint: `/vsum/view/selectors`.
 
 #### Request Headers
 
 | Name        | Type | Description                                                                                   |
 | ----------- | -----| --------------------------------------------------------------------------------------------- |
-| `View-UUID` | UUID | `View-UUID` corresponds to one of the UUIDs returned by an [Open New View](#open-new-view) request. |
+| `View-Type` | UUID | `View-Type` corresponds to one of the UUIDs returned by an [View Types](#view-types) request. |
 
 ### Response
 
-- Content-Type: `Text-Plain`
+#### Headers
+
+- Content-Type: `Application-JSON`
+- Selector-UUID: `UUID`
 
 #### Content
 
-A boolean value:
-- `true`, if no view with the UUID `View-UUID` is currently open.
-- `false`, otherwise.
-
-## Outdated Views
-
-Checks if the given view is outdated, e.g. its underlying models have been changed through an [update request](#apply-changes-to-a-view).
-
-
-### Request
-
-- Method: `GET`
-- Endpoint: `/vsum/view/outdated`
-
-#### Request Headers
-
-| Name        | Type | Description                                                                                   |
-| ----------- | -----| --------------------------------------------------------------------------------------------- |
-| `View-UUID` | UUID | `View-UUID` corresponds to one of the UUIDs returned by an [Open New View](#open-new-view) request. |
-
-### Response
-
-- Content-Type: `Text-Plain`
-
-#### Content
-
-A boolean value:
-- `true`, if the view with the UUID `View-UUID` is outdated.
-- `false`, otherwise.
+A JSON `ResourceSet`. The resource set contains a serialization of all `EObjects` that are selectable for the given `View-Type`.
 
 #### Errors
 
-| Status | Reason                                                    |
-| ------ | --------------------------------------------------------- |
-| 404    | No view with the UUID `View-UUID` is currently open. |
+| Status | Reason                                                                            |
+| ------ | --------------------------------------------------------------------------------- |
+| 404    | No view type with the UUID `View-Type` exists in the V-SUM managed by the server. |
+
 
 ## Open New View
 
@@ -137,13 +152,46 @@ A JSON `ResourceSet`. The resource set contains a serialization of all model ele
 | 404    | No selector with the UUID `Selector-UUID` exists. |
 | 500    | Any other error occurred while opening the view.|
 
-## Close View
 
-Closes an existing view on the V-SUM.
+## Outdated Views
+
+Checks if the given view is outdated, e.g. its underlying models have been changed through an [update request](#apply-changes-to-a-view).
 
 ### Request
 
-- Method: `DELETE`
+- Method: `GET`
+- Endpoint: `/vsum/view/outdated`
+
+#### Request Headers
+
+| Name        | Type | Description                                                                                   |
+| ----------- | -----| --------------------------------------------------------------------------------------------- |
+| `View-UUID` | UUID | `View-UUID` corresponds to one of the UUIDs returned by an [Open New View](#open-new-view) request. |
+
+### Response
+
+- Content-Type: `Text-Plain`
+
+#### Content
+
+A boolean value:
+- `true`, if the view with the UUID `View-UUID` is outdated.
+- `false`, otherwise.
+
+#### Errors
+
+| Status | Reason                                                    |
+| ------ | --------------------------------------------------------- |
+| 404    | No view with the UUID `View-UUID` is currently open. |
+
+
+## Update an Existing View
+
+Retrieves the current state (model elements, attributes and references) of a view that has already been opened.
+
+### Request
+
+- Method: `GET`
 - Endpoint: `/vsum/view`
 
 #### Request Headers
@@ -158,16 +206,18 @@ Empty.
 
 ### Response
 
-Headers: None.
+- Content-Type: `Application-JSON`
 
-##### Content
+#### Content
 
-Empty.
+A JSON `ResourceSet`. The resource set contains a serialization of all model elements that appear in the view.
+
+#### Errors
 
 | Status | Reason                                                    |
 | ------ | --------------------------------------------------------- |
-| 404    | No view with the UUID `View-UUID` is currently open. |
-| 500    | Any other error occurred while closing the view.|
+| 404    | No view with the UUID `View-UUID` exists. |
+| 500    | Any other error occurred while opening the view.|
 
 
 ## Apply Changes to a View
@@ -206,13 +256,14 @@ Applies a `VitruviusChange` to an open view and propagates them to the underlyin
 
 Clients need to check for subsequent changes to the view manually, and update the view manually, too, by making [Outdated View](#outdated-views) and [Update View](#update-an-existing-view) requests.
 
-## Update an Existing View
 
-Retrieves the current state (model elements, attributes and references) of a view that has already been opened.
+## Close View
+
+Closes an existing view on the V-SUM.
 
 ### Request
 
-- Method: `GET`
+- Method: `DELETE`
 - Endpoint: `/vsum/view`
 
 #### Request Headers
@@ -227,84 +278,39 @@ Empty.
 
 ### Response
 
-- Content-Type: `Application-JSON`
+Headers: None.
 
-#### Content
+##### Content
 
-A JSON `ResourceSet`. The resource set contains a serialization of all model elements that appear in the view.
-
-#### Errors
+Empty.
 
 | Status | Reason                                                    |
 | ------ | --------------------------------------------------------- |
-| 404    | No view with the UUID `View-UUID` exists. |
-| 500    | Any other error occurred while opening the view.|
+| 404    | No view with the UUID `View-UUID` is currently open. |
+| 500    | Any other error occurred while closing the view.|
 
 
-## View Types
+## Closed Views
 
-Retrieves all view types of the V-SUM.
-
-### Request
-
-- Method: `GET`
-- Endpoint: `/vsum/view/types`
-
-#### Request Headers
-
-None.
-
-### Response
-
-#### Headers
-
-- Content-Type: `Application-JSON`
-
-#### Content
-
-A JSON `array[string]`. Each array element is an UUID (Universally-Unique IDentifier, see the [RFC 4122 standard](https://datatracker.ietf.org/doc/html/rfc4122)) that corresponds to a view type of the V-SUM.
-
-Example:
-
-```json
-{
-    [
-        "de8a75f9-b440-418a-ba99-1c3d266d9797",
-        "cc4b01af-babe-4d3d-a6a6-3a47fba5671c",
-        "1427d129-f3cd-4b88-9d5a-724bb11ac6ee",
-        "a9526d6f-723c-4693-8437-5d93e54c4bff"
-    ]
-}
-```
-
-## View Type Selectors
-
-Retrieves all selectors of a view type.
+Checks if the given view has been closed.
 
 ### Request
 
 - Method: `GET`
-- Endpoint: `/vsum/view/selectors`.
+- Endpoint: `/vsum/view/closed`
 
 #### Request Headers
 
 | Name        | Type | Description                                                                                   |
 | ----------- | -----| --------------------------------------------------------------------------------------------- |
-| `View-Type` | UUID | `View-Type` corresponds to one of the UUIDs returned by an [View Types](#view-types) request. |
+| `View-UUID` | UUID | `View-UUID` corresponds to one of the UUIDs returned by an [Open New View](#open-new-view) request. |
 
 ### Response
 
-#### Headers
-
-- Content-Type: `Application-JSON`
-- Selector-UUID: `UUID`
+- Content-Type: `Text-Plain`
 
 #### Content
 
-A JSON `ResourceSet`. The resource set contains a serialization of all `EObjects` that are selectable for the given `View-Type`.
-
-#### Errors
-
-| Status | Reason                                                                            |
-| ------ | --------------------------------------------------------------------------------- |
-| 404    | No view type with the UUID `View-Type` exists in the V-SUM managed by the server. |
+A boolean value:
+- `true`, if no view with the UUID `View-UUID` is currently open.
+- `false`, otherwise.

@@ -18,7 +18,7 @@ Be aware that code needs to be generated for several of the projects, which can 
 ### Maven Build
 
 To avoid incompatibilities of Maven versions, we provide a Maven wrapper (scripts `mvnw` and `mvnw.cmd`) in the repository to always use a version of Maven tested with Vitruv.
-The minimal required Java version is 17.
+The minimal required Java version is 17, since version 4.0.0 Java 21 is used.
 
 To build a project:
 - Navigate with the console to the project's root directory
@@ -26,5 +26,5 @@ To build a project:
 
 In case there are problems:
 - Set the encoding of your editors explicitly to `UTF-8`
-- Use a Java 17 compiler (e.g., `openjdk-17`), especially for Xtend build
+- Use a Java 21 compiler (e.g., `openjdk-21`)
 - Ensure that the code for all artifacts (meta-models, languages, etc.) has been generated, in the easiest case by running the Maven build

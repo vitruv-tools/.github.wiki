@@ -19,7 +19,7 @@ A typical workflow is:
 * Make changes in one view and let Vitruvius propagate them.
 * Verify that all affected representations remain consistent.
 
-For a concrete starting point, see the [Methodologist Template](https://github.com/vitruv-tools/methodologist-template) project, which demonstrates how Vitruvius can be structured and used in practice. It can serve as a reference for organizing your own project and understanding how the framework is applied in a real setup.
+For a concrete starting point, see the [Methodologist Template](https://github.com/vitruv-tools/methodologist-template) project (or visit the [Methodologist Dashboard](https://mwa.sdq.kastel.kit.edu) , which demonstrates how Vitruvius can be structured and used in practice. It can serve as a reference for organizing your own project and understanding how the framework is applied in a real setup.
 
 ## Developing Vitruvius
 

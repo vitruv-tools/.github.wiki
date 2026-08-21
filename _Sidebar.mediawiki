@@ -30,6 +30,8 @@ __NOTOC__
 
 [[Setting up Client and Server]]
 
+[[How to implement a client]]
+
 === Contributing ===
 
 [[Development]]
